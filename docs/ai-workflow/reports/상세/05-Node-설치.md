@@ -1,6 +1,6 @@
 # 보고 05 · Node.js 설치
 
-- 프롬프트: [prompts/05-Node-설치.md](../prompts/05-Node-설치.md)
+- 프롬프트: [prompts/05-Node-설치.md](../../prompts/상세/05-Node-설치.md)
 - 단계 종류: 개발 환경 준비 (구현 코드 없음)
 - 기록: 2026-12-09 (KST)
 

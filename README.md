@@ -1,7 +1,12 @@
 # 캠퍼스마켓 · 대학생 중고거래 앱 (웹 구현)
 
 대학생끼리 중고 물건을 사고팔고 빌리는 모바일 앱 **캠퍼스마켓**의 홈 화면을 Figma 디자인 그대로 웹으로 구현한 프로젝트입니다.
-디자인 시스템(토큰 · 컴포넌트 계약)을 먼저 정하고, AI(Claude)와 함께 **조사 → 구현 → 검증 → 정리** 4단계로 작업한 과정을 모두 기록했습니다.
+디자인 시스템(토큰 · 컴포넌트 계약)을 먼저 정하고, AI(Claude)와 함께 **조사 → 결정 → 생성 → 검증** 4단계로 작업한 과정을 모두 기록했습니다.
+
+| 링크 | 주소 |
+|---|---|
+| 사이트 (GitHub Pages) | https://annyeong4746-byte.github.io/campus-resales-app/ |
+| 저장소 | https://github.com/annyeong4746-byte/campus-resales-app |
 
 ![홈 화면 (아이폰 17 · 402×874)](docs/ai-workflow/evidence/15-최종-홈-402.jpg)
 
@@ -58,18 +63,20 @@ docs/ai-workflow/  단계별 프롬프트 원문 · 보고서 · 검증 증거
 
 모든 단계의 **프롬프트 원문 → 보고서(결과 · 근거 · 미해결 · 승인 상태) → 증거**를 같은 번호로 남겼습니다. 전체 표는 [docs/ai-workflow/README.md](docs/ai-workflow/README.md)에 있습니다.
 
-| 단계 | 번호 | 내용 |
+| 단계 | 프롬프트 원문 | 보고서 |
 |---|---|---|
-| 1. 조사 · 결정 | 01–07 | 자료 확인, Figma 측정, 구현 계획 · 승인 |
-| 2. 구현 | 08–10 | 토큰 → 컴포넌트 → 레이아웃 → 페이지, 실행 · 기본 테스트 |
-| 3. 검증 · 수정 | 11–13 | Figma와 같은 해상도로 비교, 오류 6건 수정, 대비 · 좁은 화면 · 검사 도구 |
-| 4. 정리 · 업로드 | 14–15 | 매물 사진 무료 사진 교체, 업로드 전 검사 |
+| 1. 조사 | [01-research](docs/ai-workflow/prompts/01-research.md) | [01-research](docs/ai-workflow/reports/01-research.md) |
+| 2. 결정 | [02-decision](docs/ai-workflow/prompts/02-decision.md) | [02-decision](docs/ai-workflow/reports/02-decision.md) |
+| 3. 생성 | [03-generation](docs/ai-workflow/prompts/03-generation.md) | [03-generation](docs/ai-workflow/reports/03-generation.md) |
+| 4. 검증 | [04-verification](docs/ai-workflow/prompts/04-verification.md) | [04-verification](docs/ai-workflow/reports/04-verification.md) (PASS · FAIL · WARNING · NOT TESTED) |
 
-### 검증 결과 요약
+### 검증 결과 요약 ([전체 표](docs/ai-workflow/reports/04-verification.md))
+
+- 최종 판정: PASS 41 · FAIL 0 · WARNING 6 · NOT TESTED 2 · N/A 4
 
 - `npm run check`: 타입 · Lint 오류 0, 자동 테스트 20/20, 접근성(axe, WCAG 2.1 A · AA) 위반 0 → [결과](docs/ai-workflow/evidence/15-검사-결과.md)
-- Figma 원본과 위치 · 크기 1px 이내 ([보고 11](docs/ai-workflow/reports/11-비교-검증.md))
-- 글자 대비: 빨강 글자를 #d13e3f로 바꿔 4.70:1 ([보고 12](docs/ai-workflow/reports/12-빨강-진하게.md))
+- Figma 원본과 위치 · 크기 1px 이내 ([보고 11](docs/ai-workflow/reports/상세/11-비교-검증.md))
+- 글자 대비: 빨강 글자를 #d13e3f로 바꿔 4.70:1 ([보고 12](docs/ai-workflow/reports/상세/12-빨강-진하게.md))
 - 화면 크기: 320 · 360 · 402 · 768 · 1024 · 1920에서 잘림 없음
 
 | 360 | 홈 펼침 | 태블릿 |
@@ -78,6 +85,6 @@ docs/ai-workflow/  단계별 프롬프트 원문 · 보고서 · 검증 증거
 
 ## 사진 출처
 
-매물 사진 8장은 상업적 이용이 가능한 무료 사진(Unsplash · Pexels)입니다. 사진별 작가 · 링크는 [보고 14](docs/ai-workflow/reports/14-무료사진-교체.md)에 있습니다.
+매물 사진 8장은 상업적 이용이 가능한 무료 사진(Unsplash · Pexels)입니다. 사진별 작가 · 링크는 [보고 14](docs/ai-workflow/reports/상세/14-무료사진-교체.md)에 있습니다.
 
-> 처음 작업 때 쓴 예시 사진이 찍힌 캡처(보고 01 · 07 · 08 · 11 · 13의 이미지)는 저작권 문제로 저장소에 올리지 않았습니다. 해당 보고서의 이미지 링크는 열리지 않으며, 같은 내용의 최종 캡처는 `15-최종-*` 파일로 대신합니다.
+> 처음 작업 때 쓴 예시 사진이 찍힌 캡처(상세 보고 01 · 07 · 08 · 11 · 13의 이미지)는 저작권 문제로 저장소에 올리지 않았습니다. 해당 보고서의 이미지 링크는 열리지 않으며, 같은 내용의 최종 캡처는 `15-최종-*` 파일로 대신합니다.

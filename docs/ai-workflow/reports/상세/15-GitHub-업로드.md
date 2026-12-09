@@ -1,16 +1,16 @@
-﻿# 보고 15 · GitHub 업로드 준비 (승인 대기)
+# 보고 15 · GitHub 업로드
 
-- 프롬프트: [prompts/15-GitHub-업로드.md](../prompts/15-GitHub-업로드.md)
+- 프롬프트: [prompts/15-GitHub-업로드.md](../../prompts/상세/15-GitHub-업로드.md)
 - 기록: 2026-12-09 (KST)
-- 증거: [검사 결과](../evidence/15-검사-결과.md) · 최종 캡처 `15-최종-*`
+- 증거: [검사 결과](../../evidence/15-검사-결과.md) · 최종 캡처 `15-최종-*`
 
 ## 승인 상태
 
 | 항목 | 상태 |
 |---|---|
 | 업로드 준비 (README · .gitignore · 캡처 · 검사) | ✅ 완료 |
-| Commit · Push | ⏳ 사용자 승인 대기 |
-| Git 설치 | ⏳ 관리자 권한 창(UAC) 승인 필요 — 1 · 2차 시도 모두 취소됨 |
+| Commit · Push | ✅ 사용자 승인("올려줘") → 완료
+| Git 설치 | ✅ 3차 시도에서 사용자가 UAC 승인 (Git 2.56.1) |
 
 ## 1. 저장소 확인
 
@@ -52,3 +52,23 @@
 | 출처 모르는 이미지 | `campus-bg.png`(홈 배경), 3D 일러스트 5장 | WARNING (사용자 확인) |
 | Figma 파일 주소 | 보고서에 Figma 파일 키가 있음. 파일이 비공개면 다른 사람은 열 수 없음 | WARNING (참고) |
 | `npm run check` | 타입 · Lint 0, 테스트 20/20, 빌드 성공 | PASS |
+
+## 5. 업로드 결과 (2026-12-09 15:30 KST)
+
+| 항목 | 결과 |
+|---|---|
+| 저장소 | https://github.com/annyeong4746-byte/campus-resales-app |
+| 브랜치 | main (새로 만듦, 강제 푸시 없음) |
+| Commit ID | `3f549e537853a52bc968feedb91b9578b0445c9b` |
+| Commit 메시지 | 캠퍼스마켓 홈 화면 웹 구현과 작업 기록 업로드 |
+| 작성자 | annyeong4746-byte (이메일은 GitHub noreply 주소) |
+| 로그인 | Git Credential Manager 기기 코드 방식 (사용자가 직접 승인) |
+
+| 확인 | 결과 | 판정 |
+|---|---|---|
+| GitHub의 main 커밋 = 로컬 커밋 | 둘 다 3f549e5 | PASS |
+| 파일 수 | 로컬 133 = GitHub 133, 빠진 파일 0 | PASS |
+| 올리면 안 되는 파일 | 번개장터 사진 · node_modules · dist · 옛 캡처 0개 | PASS |
+| 저장소 페이지 | HTTP 200 | PASS |
+
+이 섹션은 업로드 뒤에 쓴 것이라 GitHub에는 아직 없음 (다음 커밋 때 같이 올라감).
