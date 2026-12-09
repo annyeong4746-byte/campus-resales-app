@@ -1,0 +1,120 @@
+/* 급구 요청 상세 (2565:3301): 좌우 20, 위 16, 덩어리 사이 20 */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-20);
+  padding: var(--spacing-scale-16) var(--spacing-scale-20) var(--spacing-scale-20);
+  color: var(--foreground-neutral-primary);
+}
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-8);
+}
+.line {
+  display: block;
+}
+.secondary {
+  color: var(--foreground-neutral-secondary);
+}
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+.right {
+  text-align: right;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-12);
+  padding: var(--spacing-scale-16) 0;
+}
+.profileText {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-2);
+}
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-2);
+  min-height: var(--size-hit);
+  padding-left: var(--spacing-scale-4);
+  color: var(--foreground-neutral-secondary);
+}
+.chevron {
+  width: var(--size-icon-16);
+  height: var(--size-icon-16);
+}
+.amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-16);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-secondary);
+}
+.amountLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-2);
+}
+.purchaseBar > .like {
+  flex: 0 0 auto;
+}
+.like {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+}
+.likeIcon {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+  object-fit: contain;
+}
+
+/* 정산 완료 (2570:1164) */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-20);
+  padding: var(--spacing-scale-32) var(--spacing-scale-20);
+}
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  text-align: center;
+  color: var(--foreground-neutral-primary);
+  margin-bottom: var(--spacing-scale-12);
+}
+.summary {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-16);
+}
+.itemBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-4);
+  color: var(--foreground-neutral-primary);
+}
+.received {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-6);
+  padding-top: var(--spacing-scale-12);
+}

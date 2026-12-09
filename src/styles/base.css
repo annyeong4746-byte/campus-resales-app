@@ -46,6 +46,14 @@ img {
   outline: var(--size-focus-ring) solid var(--surface-neutral-inverse);
   outline-offset: var(--size-focus-ring);
 }
+/* 숨긴 라디오를 감싼 선택지(결제 수단 · 별점 · 학교)는 감싼 칸에 초점 표시 */
+.radio-option {
+  cursor: pointer;
+}
+.radio-option:has(input:focus-visible) {
+  outline: var(--size-focus-ring) solid var(--surface-neutral-inverse);
+  outline-offset: var(--size-focus-ring);
+}
 
 .visually-hidden {
   position: absolute;
@@ -54,4 +62,24 @@ img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* 목록 · 링크 기본 모양 없앰 (화면 연결 작업, 보고 17) */
+ul,
+ol,
+dl,
+dd {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }

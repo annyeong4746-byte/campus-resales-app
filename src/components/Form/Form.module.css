@@ -1,0 +1,139 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-8);
+  width: 100%;
+}
+.label {
+  color: var(--foreground-neutral-primary);
+}
+
+/* 입력칸 상자: 테두리 1 + 반경 12, 높이 48 */
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  min-height: var(--size-input);
+  padding: 0 var(--spacing-scale-16);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-primary);
+}
+.box:focus-within {
+  border-color: var(--foreground-neutral-primary);
+}
+.boxError,
+.boxError:focus-within {
+  border-color: var(--foreground-danger-primary);
+}
+.input,
+.select,
+.textarea {
+  flex: 1 0 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+.suffix {
+  color: var(--foreground-neutral-primary);
+}
+.error {
+  color: var(--foreground-danger-primary);
+}
+
+.select {
+  appearance: none;
+  height: calc(var(--size-input) - 2 * var(--size-border));
+  cursor: pointer;
+}
+.selectChevron {
+  width: var(--size-icon-12);
+  height: var(--size-icon-12);
+  margin: 0 var(--spacing-scale-2);
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+
+.multi {
+  flex-direction: column;
+  align-items: stretch;
+  height: var(--size-textarea);
+  padding: var(--spacing-scale-14) var(--spacing-scale-16);
+}
+.textarea {
+  resize: none;
+  padding: 0;
+}
+.counter {
+  text-align: right;
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* 사진 */
+.photos {
+  display: flex;
+  gap: var(--spacing-scale-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-2);
+  flex-shrink: 0;
+  width: var(--size-photo);
+  height: var(--size-photo);
+  border: var(--size-border) dashed var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-primary);
+}
+.upload:active {
+  background: var(--surface-neutral-pressed);
+}
+.upload:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.plus {
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+}
+.count {
+  color: var(--foreground-neutral-tertiary);
+}
+.thumbWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.thumb {
+  width: var(--size-photo);
+  height: var(--size-photo);
+  border-radius: var(--radius-scale-12);
+  object-fit: cover;
+}
+/* 사진 빼기: 보이는 크기 20, 터치 영역은 썸네일 모서리 */
+.remove {
+  position: absolute;
+  top: var(--spacing-scale-4);
+  right: var(--spacing-scale-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-overlay-strong);
+  color: var(--foreground-inverse-primary);
+}
+.withAction {
+  padding-right: var(--spacing-scale-10);
+}

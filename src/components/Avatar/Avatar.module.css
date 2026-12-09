@@ -1,0 +1,37 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-pressed);
+}
+.s32 {
+  width: var(--size-avatar-32);
+  height: var(--size-avatar-32);
+}
+.s40 {
+  width: var(--size-avatar-40);
+  height: var(--size-avatar-40);
+}
+.s48 {
+  width: var(--size-avatar-48);
+  height: var(--size-avatar-48);
+}
+.s56 {
+  width: var(--size-avatar-56);
+  height: var(--size-avatar-56);
+}
+.icon {
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+}
+.s56 .icon {
+  width: var(--x-avatar-icon-large);
+  height: var(--x-avatar-icon-large);
+}
+.s32 .icon {
+  width: var(--spacing-scale-16);
+  height: var(--spacing-scale-16);
+}

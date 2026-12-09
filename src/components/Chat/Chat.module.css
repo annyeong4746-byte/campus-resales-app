@@ -1,0 +1,310 @@
+.row {
+  display: flex;
+  width: 100%;
+}
+.rowSent {
+  justify-content: flex-end;
+}
+.bubbleGroupSent {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-scale-4);
+}
+.bubbleGroupReceived {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-scale-12);
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+.metaSent {
+  align-items: flex-end;
+}
+/* 말풍선: 반경 20, 패딩 10/14, 글 폭 최대 220 */
+.bubble {
+  position: relative;
+  max-width: calc(var(--x-bubble-max) + 2 * var(--spacing-scale-14));
+  padding: var(--spacing-scale-10) var(--spacing-scale-14);
+  border-radius: var(--radius-scale-20);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.sent {
+  background: var(--surface-neutral-inverse);
+  color: var(--foreground-inverse-primary);
+}
+.received {
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+/* 꼬리 14×20: 보낸 말은 오른쪽 아래, 받은 말은 좌우 반전해 왼쪽 아래 */
+.tailSent,
+.tailReceived {
+  position: absolute;
+  bottom: 0;
+  width: var(--x-bubble-tail-width);
+  height: var(--size-icon-20);
+  z-index: -1;
+}
+.bubble {
+  isolation: isolate;
+}
+.tailSent {
+  right: calc(-1 * var(--x-bubble-tail-offset));
+}
+.tailReceived {
+  left: calc(-1 * var(--x-bubble-tail-offset));
+  transform: scaleX(-1);
+}
+
+.dateDivider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  width: 100%;
+  padding: 0 var(--spacing-scale-16);
+}
+.dateLine {
+  flex: 1 0 0;
+  height: var(--size-border);
+  background: var(--border-neutral-primary);
+}
+.datePill {
+  padding: var(--spacing-scale-2) var(--spacing-scale-10);
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+
+/* 약속 카드: 폭 260, 패딩 16, 반경 12 */
+.apptCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  width: var(--size-appointment-card);
+  padding: var(--spacing-scale-16);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+  outline: none;
+}
+.apptTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-6);
+}
+.apptTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-6);
+  white-space: nowrap;
+}
+.calendarBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+  flex-shrink: 0;
+}
+.calendarIcon {
+  width: auto;
+  height: auto;
+}
+.badge {
+  padding: var(--spacing-scale-2) var(--spacing-scale-8);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-brand-subtle);
+  color: var(--foreground-brand-strong);
+  font-weight: var(--x-badge-weight);
+  white-space: nowrap;
+}
+.apptRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+}
+.apptRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-16);
+}
+.apptRow dt {
+  width: var(--size-info-label);
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--foreground-neutral-secondary);
+}
+.apptRow dd {
+  flex: 1 0 0;
+  min-width: 0;
+}
+.apptRowButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+.chevron12 {
+  width: var(--size-icon-12);
+  height: var(--size-icon-12);
+  flex-shrink: 0;
+}
+.waiting {
+  color: var(--foreground-neutral-secondary);
+}
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-2);
+  align-self: flex-end;
+  color: var(--foreground-neutral-secondary);
+}
+.apptActions {
+  display: flex;
+  gap: var(--spacing-scale-8);
+  padding-top: var(--spacing-scale-4);
+}
+.pill {
+  flex: 1 0 0;
+  padding: var(--spacing-scale-8) var(--spacing-scale-12);
+  border: var(--size-border) solid transparent;
+  border-radius: var(--radius-scale-full);
+}
+.pillGray {
+  background: var(--surface-neutral-pressed);
+  color: var(--foreground-neutral-primary);
+}
+.pillDanger {
+  border-color: var(--border-neutral-primary);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-danger-primary);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  width: 100%;
+  padding: var(--spacing-scale-10) var(--spacing-scale-16);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+  text-align: left;
+}
+.bannerText {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* 메시지 입력 바 */
+.inputBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-8) var(--spacing-scale-16);
+  border-top: var(--size-border) solid var(--border-neutral-primary);
+  background: var(--surface-neutral-primary);
+}
+.attach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+  flex-shrink: 0;
+}
+.attach img {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+}
+.field {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  padding: var(--spacing-scale-12) var(--spacing-scale-16);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-pressed);
+}
+.fieldInput {
+  flex: 1 0 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.fieldInput::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+.field:focus-within {
+  box-shadow: inset 0 0 0 var(--size-border) var(--foreground-neutral-primary);
+}
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+  flex-shrink: 0;
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-disabled);
+}
+.sendIcon {
+  background: var(--foreground-neutral-disabled);
+}
+.sendReady {
+  background: var(--surface-neutral-inverse);
+}
+.sendReady .sendIcon {
+  background: var(--foreground-inverse-primary);
+}
+
+/* 기본 아바타(회색 원)가 회색 대화 바탕에 묻히지 않게 흰 원으로 */
+.bubbleGroupReceived > :first-child {
+  background: var(--surface-neutral-primary);
+}
+
+.cardButton {
+  width: 100%;
+}
+/* 구매 확정 카드: 가운데 정렬, 라임 원 40 + 흰 체크 */
+.doneCard {
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-20) var(--spacing-scale-16) var(--spacing-scale-16);
+  text-align: center;
+}
+.doneCard .cardButton {
+  margin-top: var(--spacing-scale-8);
+}
+.doneMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--x-done-mark);
+  height: var(--x-done-mark);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-brand-primary);
+}
+.doneMark img {
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+}
+.pillBrand {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-primary);
+}
+.pillBrand:disabled {
+  background: var(--surface-neutral-pressed);
+  color: var(--foreground-neutral-tertiary);
+}
+.nowrap {
+  white-space: nowrap;
+}

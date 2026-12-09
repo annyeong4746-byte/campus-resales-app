@@ -1,0 +1,96 @@
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-4);
+}
+.monthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--spacing-scale-8);
+  color: var(--foreground-neutral-primary);
+}
+/* 보이는 화살표 24, 터치 44 */
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+  margin: calc((var(--size-icon-24) - var(--size-hit)) / 2);
+}
+.nav img {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+}
+.nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-calendar-day);
+  height: var(--size-icon-24);
+  color: var(--foreground-neutral-secondary);
+}
+.day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-calendar-day);
+  height: var(--size-calendar-day);
+  border: var(--size-border) solid transparent;
+  border-radius: var(--radius-scale-full);
+  color: var(--foreground-neutral-primary);
+}
+.day:disabled {
+  color: var(--foreground-neutral-disabled);
+  cursor: default;
+}
+.today {
+  border-color: var(--border-neutral-primary);
+}
+.num {
+  position: relative;
+  z-index: 1;
+}
+/* 진한 원은 ::after로 그려서 기간 띠(::before) 위에 놓음 */
+.selected {
+  color: var(--foreground-inverse-primary);
+}
+.selected::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--size-border) * -1);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-inverse);
+}
+.inRange::before,
+.rangeStart::before,
+.rangeEnd::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--size-border) * -1);
+  bottom: calc(var(--size-border) * -1);
+  background: var(--surface-neutral-pressed);
+}
+/* Band: 칸 밖으로 8씩 넓혀 이웃 칸과 이어짐 (Figma) */
+.inRange::before {
+  left: calc(var(--spacing-scale-8) * -1);
+  right: calc(var(--spacing-scale-8) * -1);
+}
+.rangeStart::before {
+  left: 50%;
+  right: calc(var(--spacing-scale-8) * -1);
+}
+.rangeEnd::before {
+  left: calc(var(--spacing-scale-8) * -1);
+  right: 50%;
+}

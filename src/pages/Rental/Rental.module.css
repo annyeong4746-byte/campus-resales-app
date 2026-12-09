@@ -1,0 +1,102 @@
+/* 물품 목록 (2573:3844): 위 12, 좌우 16, 덩어리 사이 16 */
+.listBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-16);
+  padding: var(--spacing-scale-12) var(--spacing-scale-16) var(--spacing-scale-32);
+}
+.filters {
+  gap: var(--spacing-scale-8);
+}
+/* 2열, 가로 10 · 세로 20 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-scale-20) var(--spacing-scale-10);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-scale-6);
+  width: 100%;
+  text-align: left;
+  color: var(--foreground-neutral-primary);
+}
+.card:disabled {
+  cursor: default;
+}
+.cardImage {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-scale-10);
+  object-fit: cover;
+}
+/* 모두 대여 중: 사진 40% */
+.out {
+  opacity: var(--x-rental-out-opacity);
+}
+.cardTitle {
+  width: 100%;
+}
+.secondary {
+  color: var(--foreground-neutral-secondary);
+}
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* 기간 선택 (2574:3698) */
+.itemRow {
+  padding: var(--spacing-scale-12) var(--spacing-scale-16);
+  background: var(--surface-neutral-primary);
+}
+.periodBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-16);
+  padding: var(--spacing-scale-8) var(--spacing-scale-16) var(--spacing-scale-20);
+  color: var(--foreground-neutral-primary);
+}
+.labelRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  padding-top: var(--spacing-scale-16);
+}
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 신청 완료 (2574:3908): 가운데 모아 32 간격 */
+.doneBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-32);
+  min-height: 100%;
+  padding: 0 var(--spacing-scale-20) var(--spacing-scale-32);
+}
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  text-align: center;
+  color: var(--foreground-neutral-primary);
+}
+/* 회색 바탕 위 흰 카드 (Summary): 반경 16, 패딩 20, 옅은 그림자 */
+.receiptCard {
+  padding: var(--spacing-scale-20);
+  border-radius: var(--radius-scale-16);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--x-summary-shadow);
+}

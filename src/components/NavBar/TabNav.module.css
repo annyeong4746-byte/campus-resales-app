@@ -1,0 +1,14 @@
+/* Figma: 하단바 y 786 → 화면 아래에서 32 */
+.dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pos-navbar-bottom);
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+}
+.dock > * {
+  pointer-events: auto;
+}

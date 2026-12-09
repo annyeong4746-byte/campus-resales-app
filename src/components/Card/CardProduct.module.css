@@ -100,3 +100,22 @@
   justify-content: center;
   gap: var(--spacing-scale-12);
 }
+
+/* 카드 어디를 눌러도 상품 상세로 (제목 링크가 카드 전체를 덮음, 하트는 위에 떠 있음) */
+.small,
+.large {
+  position: relative;
+}
+.link {
+  color: inherit;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.small button,
+.large button {
+  z-index: 2;
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { ProductLarge, ProductSmall } from '../../data/home';
 import { HeartToggle } from '../HeartToggle/HeartToggle';
 import { MetaCount } from '../Meta/Meta';
@@ -14,7 +15,11 @@ export function CardProductSmall({ item }: { item: ProductSmall }) {
         <HeartToggle size="small" itemName={item.title} />
       </div>
       <div className={styles.smallText}>
-        <h3 className={`${styles.ellipsis} ${styles.primary} Body-Medium-Small`}>{item.title}</h3>
+        <h3 className={`${styles.ellipsis} ${styles.primary} Body-Medium-Small`}>
+          <Link to={`/item/${item.id}`} className={styles.link}>
+            {item.title}
+          </Link>
+        </h3>
         <p className={`${styles.strike} ${styles.tertiary} Caption-Regular-Small`}>
           <span className="visually-hidden">정가</span>
           <s>{item.originalPrice}</s>
@@ -34,7 +39,11 @@ export function CardProductLarge({ item }: { item: ProductLarge }) {
         <img src={item.image} alt="" className={`${styles.image} ${item.imageTop ? styles.imageTop : ''}`} />
         <HeartToggle size="large" itemName={item.title} />
       </div>
-      <h3 className={`${styles.primary} Body-Medium-Default`}>{item.title}</h3>
+      <h3 className={`${styles.primary} Body-Medium-Default`}>
+        <Link to={`/item/${item.id}`} className={styles.link}>
+          {item.title}
+        </Link>
+      </h3>
       <p className={`${styles.primary} Price-Strong-Large`}>{item.price}</p>
       <div className={styles.largeMetaRow}>
         <p className={`${styles.secondary} ${styles.largeMeta} Body-Medium-Small`}>{item.meta}</p>

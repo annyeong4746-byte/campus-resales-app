@@ -81,14 +81,33 @@ describe('홈 → 홈 · 펼침 (2639:5731) 전환', () => {
 });
 
 describe('하단바 (NavBar)', () => {
-  it('누른 항목이 선택되고, 1차 범위라 화면은 이동하지 않는다', async () => {
+  // 17 화면 연결: 하단바는 이제 실제로 그 화면으로 이동한다 (이전 1차 범위 규칙을 바꿈)
+  it('누른 항목으로 이동하고 그 항목이 선택된다', async () => {
     const user = userEvent.setup();
     renderAt('#/');
-    const nav = screen.getByRole('navigation', { name: '주요 메뉴' });
-    const my = within(nav).getByRole('button', { name: '마이' });
-    await user.click(my);
-    expect(my).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('button', { name: '홈' })).not.toHaveAttribute('aria-current');
-    expect(window.location.hash).toBe('#/');
+    const nav = () => screen.getByRole('navigation', { name: '주요 메뉴' });
+    await user.click(within(nav()).getByRole('button', { name: '마이' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/my'));
+    expect(within(nav()).getByRole('button', { name: '마이' })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav()).getByRole('button', { name: '홈' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('화면 연결', () => {
+  it('급구 카드를 누르면 급구 요청 상세로, 빌려주기는 수락 시트로 간다', async () => {
+    const user = userEvent.setup();
+    renderAt('#/');
+    const urgent = screen.getByRole('region', { name: '지금 급구' });
+    await user.click(within(urgent).getAllByRole('button', { name: /^빌려주기/ })[0]);
+    await waitFor(() => expect(window.location.hash).toBe('#/urgent/u1?sheet=lend'));
+    expect(await screen.findByRole('dialog', { name: '대여 요청을 수락할까요?' })).toBeInTheDocument();
+  });
+
+  it('바로가기의 캠퍼스 대여소는 대여소 목록으로 간다', async () => {
+    const user = userEvent.setup();
+    renderAt('#/');
+    await user.click(screen.getByRole('button', { name: /캠퍼스 대여소/ }));
+    await waitFor(() => expect(window.location.hash).toBe('#/rental'));
+    expect(await screen.findByText('모두 대여 중')).toBeInTheDocument();
   });
 });

@@ -6,7 +6,6 @@ import { CardProductLarge, CardProductSmall } from '../../components/Card/CardPr
 import { CardShortcut } from '../../components/Card/CardShortcut';
 import { CardUrgent } from '../../components/Card/CardUrgent';
 import { Header } from '../../components/Header/Header';
-import { NavBar, type NavKey } from '../../components/NavBar/NavBar';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { TabsCategory } from '../../components/Tabs/TabsCategory';
 import { bargains, categories, recommended, urgentRequests } from '../../data/home';
@@ -29,7 +28,6 @@ export function HomeScreen() {
   const expanded = location.pathname === HOME_EXPANDED_PATH;
 
   const [tab, setTab] = useState(0);
-  const [nav, setNav] = useState<NavKey>('home');
   const scrollRef = useRef<HTMLDivElement>(null);
   const dragStartY = useRef<number | null>(null);
 
@@ -65,12 +63,6 @@ export function HomeScreen() {
   // PC 마우스 휠로 아래로 내리면 펼침
   const onWheel = (e: ReactWheelEvent) => {
     if (!expanded && e.deltaY > 0) expand();
-  };
-
-  const onSelectNav = (key: NavKey) => {
-    setNav(key);
-    // 1차 범위: 홈만 있음. 다른 탭은 Indicator만 움직임 (07 보고 A8)
-    if (key === 'home' && expanded) navigate(HOME_PATH);
   };
 
   return (
@@ -109,7 +101,7 @@ export function HomeScreen() {
         <TabsCategory items={categories} selected={tab} onSelect={onSelectTab} className={styles.tabs} />
         <div ref={scrollRef} className={styles.list}>
           <section className={styles.bargains} aria-labelledby="sec-bargains">
-            <SectionHeader id="sec-bargains" title="오늘의 알뜰 매물" />
+            <SectionHeader id="sec-bargains" title="오늘의 알뜰 매물" to="/products" />
             <div className={styles.smallRow}>
               {bargains.map((item) => (
                 <CardProductSmall key={item.id} item={item} />
@@ -117,7 +109,7 @@ export function HomeScreen() {
             </div>
           </section>
           <section className={styles.recommended} aria-labelledby="sec-recommended">
-            <SectionHeader id="sec-recommended" title="상태 좋은 추천 매물" />
+            <SectionHeader id="sec-recommended" title="상태 좋은 추천 매물" to="/products" />
             <div className={styles.grid}>
               {recommended.map((item) => (
                 <CardProductLarge key={item.id} item={item} />
@@ -128,9 +120,7 @@ export function HomeScreen() {
       </div>
 
       <div className={styles.bottomFade} aria-hidden="true" />
-      <div className={styles.navbar}>
-        <NavBar selected={nav} onSelect={onSelectNav} />
-      </div>
+      {/* 하단바는 App의 TabNav가 탭 화면 위에 한 번만 그립니다 */}
       <HomeIndicator theme={expanded ? 'light' : 'onImage'} />
     </div>
   );

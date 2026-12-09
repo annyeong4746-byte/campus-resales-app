@@ -62,3 +62,21 @@ export const recommended: ProductLarge[] = [
   { id: 'r3', title: '에어팟 프로 2세대 판매 합니다', image: airpods, price: '200,000원', meta: '경영대 22 · 2일 전', likes: 1 },
   { id: 'r4', title: '일렉트로맨 미니 전기포트 1L', image: kettle, price: '8,000원', meta: '상경대 21 · 3시간 전', likes: 8, chats: 1, imageTop: true },
 ];
+
+/** 상품 목록 (공용) 2625:4697 카드 6장 (글 · 가격은 그 화면 그대로) */
+export type ListedProduct = ProductLarge & { category: string; keyword: string };
+
+export const allProducts: ListedProduct[] = [
+  { id: 'l1', title: '화학과 실험복 L사이즈', image: labcoat, price: '10,000원', meta: '화학과 23 · 11시간 전', likes: 8, chats: 1, category: '전공·도서', keyword: '실험복' },
+  { id: 'l2', title: '무선 LED 스탠드 조명', image: ledStand, price: '8,000원', meta: '건축과 22 · 2시간 전', likes: 8, chats: 1, category: '자취·생활', keyword: '스탠드' },
+  { id: 'l3', title: '에어팟 프로 2세대 판매 합니다', image: airpods, price: '120,000원', meta: '경영대 24 · 40분 전', likes: 8, chats: 1, category: '디지털·IT', keyword: '에어팟' },
+  { id: 'l4', title: '일렉트로맨 미니 전기포트 1L', image: kettle, price: '9,000원', meta: '간호대 23 · 1일 전', likes: 8, chats: 1, category: '가구·가전', keyword: '전기포트', imageTop: true },
+  { id: 'l5', title: '공학용 계산기 카시오 정품', image: calculator, price: '12,000원', meta: '공과대 21 · 50분 전', likes: 8, chats: 1, category: '디지털·IT', keyword: '계산기' },
+  { id: 'l6', title: '아이패드 에어 5세대 64GB', image: ipad, price: '480,000원', meta: '경영대 22 · 1시간 전', likes: 8, chats: 1, category: '디지털·IT', keyword: '아이패드' },
+];
+
+/** 상품 상세에서 쓸 카드 정보 (홈 · 목록 어느 카드에서 와도 찾음) */
+export function findProduct(id: string | undefined): { title: string; image: string; price: string } | undefined {
+  if (!id) return undefined;
+  return [...bargains, ...recommended, ...allProducts].find((p) => p.id === id);
+}

@@ -1,0 +1,148 @@
+/* ── 검색 (2625:4509) ─────────────────────── */
+.searchBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-4);
+  padding: var(--spacing-scale-6) var(--spacing-scale-16) var(--spacing-scale-6) var(--spacing-scale-6);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-hit);
+  height: var(--size-hit);
+}
+.icon24 {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+  flex-shrink: 0;
+}
+.searchInput {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  height: var(--size-input);
+  padding: 0 var(--spacing-scale-16);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-primary);
+}
+.searchInput:focus-within {
+  border-color: var(--foreground-neutral-primary);
+}
+.searchInput input {
+  flex: 1 0 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.searchInput input::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+.searchBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--x-search-section-gap);
+  padding-top: var(--spacing-scale-16);
+}
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  padding: 0 var(--spacing-scale-16);
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+.headSide {
+  color: var(--foreground-neutral-tertiary);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-8);
+}
+.popular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-4);
+  padding: 0 var(--spacing-scale-16);
+}
+.popularHead {
+  padding-bottom: var(--spacing-scale-8);
+}
+.rankGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: var(--spacing-scale-16);
+}
+.rank {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  padding: var(--spacing-scale-10) 0;
+  text-align: left;
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+.rankTop,
+.rankNum {
+  width: var(--spacing-scale-16);
+  flex-shrink: 0;
+}
+.rankNum {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* ── 상품 목록 (2625:4697) ─────────────────────── */
+.listBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  padding: var(--spacing-scale-8) 0 var(--x-list-bottom-pad);
+}
+.sortRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--spacing-scale-16);
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-2);
+  color: var(--foreground-neutral-primary);
+}
+.sortIcon {
+  width: var(--spacing-scale-14);
+  height: var(--spacing-scale-14);
+  transform: rotate(90deg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-scale-10);
+  row-gap: var(--spacing-scale-20);
+  padding: 0 var(--spacing-scale-16);
+}
+.empty {
+  padding: var(--spacing-scale-32) var(--spacing-scale-16);
+  text-align: center;
+  color: var(--foreground-neutral-tertiary);
+}
+/* <search> 랜드마크는 자리만 차지하지 않게 */
+.landmark {
+  display: contents;
+}

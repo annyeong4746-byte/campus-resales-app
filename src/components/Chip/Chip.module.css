@@ -1,0 +1,47 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: calc(var(--spacing-scale-8) - var(--size-border)) calc(var(--spacing-scale-14) - var(--size-border));
+  border: var(--size-border) solid var(--border-neutral-subtle);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-secondary);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+/* 터치 영역 44 (보이는 크기 32는 그대로) */
+.chip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
+.chip:active {
+  background: var(--surface-neutral-pressed);
+}
+.selected,
+.selected:active {
+  background: var(--surface-neutral-inverse);
+  border-color: var(--border-neutral-inverse);
+  color: var(--foreground-inverse-primary);
+}
+.chip:disabled {
+  color: var(--foreground-neutral-disabled);
+  cursor: not-allowed;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-6);
+}

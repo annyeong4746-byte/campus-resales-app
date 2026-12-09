@@ -1,0 +1,239 @@
+.productBar {
+  padding: var(--spacing-scale-12) var(--spacing-scale-16);
+  background: var(--surface-neutral-primary);
+}
+/* Section Gap: 회색 띠 8 */
+.gap {
+  height: var(--spacing-scale-8);
+  background: var(--surface-neutral-secondary);
+}
+.section {
+  padding: var(--spacing-scale-12) 0;
+}
+.payGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-4) var(--spacing-scale-16);
+}
+/* Tile/Payment: 높이 72, 반경 12, 선택은 진한 1.5 테두리 */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-6);
+  height: var(--size-photo);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+.tileSelected {
+  border: var(--x-tile-selected-border) solid var(--border-neutral-strong);
+}
+.tileLabel {
+  color: var(--foreground-neutral-secondary);
+}
+/* 로고 72×28. 원본 그림의 여백을 Figma와 같은 비율로 잘라 보여 줌 */
+.logoBox {
+  position: relative;
+  width: var(--size-photo);
+  height: var(--x-pay-logo-height);
+  overflow: hidden;
+}
+.logo {
+  position: absolute;
+  max-width: none;
+}
+.cropToss {
+  left: -21.74%;
+  top: -80.1%;
+  width: 144.93%;
+  height: 255.1%;
+}
+/* 카카오 · 네이버: 62×24 상자를 가운데에 */
+.cropKakao {
+  left: 7.5%;
+  top: 7.14%;
+  width: 85%;
+  height: 85.71%;
+}
+.cropNaver {
+  left: 3.15%;
+  top: -37.3%;
+  width: 93.86%;
+  height: 180.07%;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  padding: var(--spacing-scale-12) var(--spacing-scale-16) var(--spacing-scale-16);
+}
+.strongLine {
+  background: var(--border-neutral-primary);
+}
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-16);
+  color: var(--foreground-neutral-primary);
+}
+.agreement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-16);
+  padding: var(--spacing-scale-8) var(--spacing-scale-16) var(--spacing-scale-16);
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  min-height: var(--size-hit);
+  color: var(--foreground-neutral-primary);
+  cursor: pointer;
+}
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--x-checkbox-size);
+  height: var(--x-checkbox-size);
+  flex-shrink: 0;
+  border: var(--x-checkbox-small-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-full);
+}
+.boxChecked {
+  border-color: var(--surface-neutral-inverse);
+  background: var(--surface-neutral-inverse);
+}
+.checkbox:focus-within .box {
+  outline: 2px solid var(--foreground-neutral-primary);
+  outline-offset: 2px;
+}
+
+/* 결제 완료 */
+.doneBar > button:first-child {
+  flex: 0 0 auto;
+}
+.doneBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-16);
+  padding: var(--spacing-scale-12) var(--spacing-scale-20) var(--spacing-scale-20);
+  color: var(--foreground-neutral-primary);
+}
+.glow {
+  display: inline-flex;
+  border-radius: var(--radius-scale-full);
+  box-shadow: var(--x-success-glow);
+}
+.receipt {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--spacing-scale-16) var(--spacing-scale-16) var(--spacing-scale-8);
+}
+.receiptHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-12);
+  padding-bottom: var(--spacing-scale-16);
+}
+.receiptTitle {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-4);
+}
+.receiptThumb {
+  width: var(--size-hit);
+  height: var(--size-hit);
+  border-radius: var(--radius-scale-10);
+  object-fit: cover;
+}
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+.receiptRows {
+  padding: var(--spacing-scale-16) 0 var(--spacing-scale-14);
+}
+.receiptTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-scale-14);
+}
+.safety {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  margin-top: var(--spacing-scale-12);
+  padding: var(--spacing-scale-12) var(--spacing-scale-14);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-secondary);
+  color: var(--foreground-neutral-secondary);
+}
+.shield {
+  width: var(--x-shield-icon);
+  height: var(--x-shield-icon);
+}
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  width: 100%;
+  padding: 0 var(--spacing-scale-16);
+}
+/* 진행 순서: 점 32 + 세로 줄(라임 → 흰색) */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--x-gap-timeline);
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: var(--spacing-scale-14);
+  top: var(--spacing-scale-14);
+  bottom: var(--spacing-scale-14);
+  width: var(--spacing-scale-4);
+  background: linear-gradient(var(--surface-brand-primary), var(--surface-neutral-primary));
+}
+.step {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-scale-12);
+}
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-scale-32);
+  height: var(--spacing-scale-32);
+  flex-shrink: 0;
+  border-radius: var(--radius-scale-full);
+  background: var(--x-step-dot-later);
+  box-shadow: var(--x-step-dot-shadow);
+}
+.dotNow {
+  background: var(--surface-brand-primary);
+}
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-2);
+  padding-top: var(--spacing-scale-6);
+}
+.stepNow {
+  color: var(--foreground-neutral-primary);
+}
+.stepNowSub,
+.stepLater {
+  color: var(--foreground-neutral-secondary);
+}

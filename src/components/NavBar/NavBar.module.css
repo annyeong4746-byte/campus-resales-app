@@ -63,6 +63,30 @@
   height: var(--size-navbar-icon-row);
 }
 
+/* 선택 탭: 채움 아이콘 (판매하기는 두 색 그림) */
+.fillImage {
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+  animation: nav-pop var(--motion-nav-indicator);
+}
+.pop {
+  animation: nav-pop var(--motion-nav-indicator);
+}
+@keyframes nav-pop {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fillImage,
+  .pop {
+    animation: none;
+  }
+}
+
 .item:focus-visible {
   outline-color: var(--surface-brand-primary);
   outline-offset: 0;

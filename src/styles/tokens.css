@@ -154,4 +154,56 @@
   --size-bottom-fade: 54px;
   --pos-bottom-fade-bottom: -4px; /* Figma top 824, 높이 54 → 화면 아래로 4 넘침 */
   --size-list-bottom-space: 170px; /* DESIGN.md 목록 아래 여백 */
+
+  /* ── 화면 연결 작업(보고 17)에서 더한 Figma 측정값 ── */
+  --size-list-bottom-space-tab: 120px; /* 탭 화면 Body pb 120 */
+  --size-avatar-32: 32px;
+  --size-avatar-40: 40px;
+  --size-avatar-48: 48px;
+  --size-avatar-56: 56px;
+  --size-request-row: 120px;          /* Request/Row */
+  --size-row-button: 80px;            /* Request/Row 버튼 폭 */
+  --pos-fab-bottom: 114px;            /* FAB 글쓰기 y 716 */
+  --x-avatar-icon-large: 28px;
+  --x-toggle-padding-block: 5px;      /* 급구만 토글 */
+  --x-checkbox-small: 14px;
+  --x-checkbox-small-border: 1.5px;
+  --x-request-list-gap: 6px;          /* 구해요 목록 y 234 */
+  --x-fab-icon: 18px;
+  --size-input: 48px;                 /* Input 높이 */
+  --x-search-section-gap: 28px;       /* 검색 Body gap */
+  --x-list-bottom-pad: 40px;          /* 상품 목록 Body pb */
+  --size-textarea: 120px;             /* Input Multi */
+  --size-photo: 72px;                 /* Upload/Photo · 썸네일 */
+  --size-info-label: 64px;            /* InfoRow 라벨 폭 */
+  --size-success-mark: 64px;          /* 완료 체크 원 */
+  --x-summary-shadow: 0 4px 16px rgba(26, 28, 36, 0.06); /* 완료 카드 그림자 (Figma 값) */
+  --x-meta-icon-height: 13px;         /* Meta/Count 아이콘 14×13 */
+  --pos-toast-bottom: 112px;          /* 알림 문구: 아래 버튼 줄 바로 위 */
+  --motion-sheet: 240ms;              /* 바텀시트 · 다이얼로그 열림 */
+  --x-scrim-sheet: rgba(26, 27, 35, 0.5); /* 바텀시트 뒤 가림막 (Figma Scrim 50%) */
+  --x-sheet-handle-width: 36px;
+  --x-dialog-width: 320px;
+  --size-calendar-day: 40px;          /* Calendar/Day */
+  --size-appointment-card: 260px;     /* Card/Appointment 폭 */
+  --x-bubble-max: 220px;              /* 말풍선 글 최대 폭 */
+  --x-bubble-tail-width: 14.1px;      /* 말풍선 꼬리 */
+  --x-bubble-tail-offset: 2.1px;
+  --x-badge-weight: 700;              /* 약속 확정 · 절약 표시 Pretendard Bold (Figma) */
+  --border-neutral-strong: #3d4757;   /* 선택된 결제 타일 테두리 (Figma 변수) */
+  --x-tile-selected-border: 1.5px;
+  --x-pay-logo-height: 28px;
+  --x-checkbox-size: 22px;            /* 동의 체크 원 */
+  --x-shield-icon: 18px;
+  --x-gap-timeline: 24px;             /* 결제 완료 진행 순서 줄 사이 */
+  --x-success-glow: 0 0 18px rgba(232, 255, 129, 0.18);
+  --x-step-dot-later: #fbffeb;        /* 아직 안 한 단계 점 (Figma 값) */
+  --x-step-dot-shadow: 0 2px 3px rgba(26, 28, 36, 0.08);
+  --x-done-mark: 40px;                /* 대화 안 구매 확정 체크 원 */
+  --foreground-rating-filled: #ffb020; /* Rating/Star (Figma) */
+  --foreground-rating-empty: #dfdfdf;
+  --size-star: 28px;
+  --size-review-thumb: 72px;
+  --x-warn-icon: 14px;
+  --x-rental-out-opacity: 0.4;        /* 대여소 '모두 대여 중' 사진 (Figma) */                /* 시트 안 작은 주의 아이콘 */
 }

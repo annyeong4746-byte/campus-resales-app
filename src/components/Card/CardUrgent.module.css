@@ -55,3 +55,21 @@
 .amount {
   color: var(--foreground-neutral-primary);
 }
+
+/* 카드 전체를 누르면 급구 상세로. 빌려주기 버튼은 그 위에 */
+.card {
+  position: relative;
+}
+.cardLink {
+  color: inherit;
+}
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.lend {
+  position: relative;
+  z-index: 1;
+}

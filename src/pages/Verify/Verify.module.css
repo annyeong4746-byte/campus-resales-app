@@ -1,0 +1,131 @@
+/* 학교 인증 공통 (2575:3860 · 3959 · 4058): 위 8, 좌우 16, 덩어리 사이 20 */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-20);
+  padding: var(--spacing-scale-8) var(--spacing-scale-16) var(--spacing-scale-20);
+  color: var(--foreground-neutral-primary);
+}
+.steps {
+  display: flex;
+  gap: var(--spacing-scale-4);
+  width: 100%;
+}
+.bar {
+  flex: 1 0 0;
+  height: var(--spacing-scale-4);
+  border-radius: var(--radius-scale-full);
+  background: var(--border-neutral-primary);
+}
+.barOn {
+  background: var(--surface-brand-primary);
+}
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-12) 0;
+}
+.line {
+  display: block;
+}
+.secondary {
+  color: var(--foreground-neutral-secondary);
+}
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* Input/Search: 높이 48, 돋보기 24 */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  width: 100%;
+  min-height: var(--size-input);
+  padding: 0 var(--spacing-scale-16);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-12);
+}
+.search:focus-within {
+  border-color: var(--foreground-neutral-primary);
+}
+.searchIcon {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+}
+.searchInput {
+  flex: 1 0 0;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.results {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+/* ListItem/Radio: 위아래 12, 원 20 */
+.radioRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-12);
+  width: 100%;
+  padding: var(--spacing-scale-12) 0;
+  text-align: left;
+  color: var(--foreground-neutral-primary);
+}
+.radio {
+  flex-shrink: 0;
+  width: var(--size-icon-20);
+  height: var(--size-icon-20);
+  border: var(--x-tile-selected-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-primary);
+}
+.radioOn {
+  border: var(--spacing-scale-6) solid var(--foreground-neutral-primary);
+}
+.request {
+  align-self: flex-start;
+  min-height: var(--size-hit);
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* 메일 인증 */
+.resend {
+  flex-shrink: 0;
+  padding: var(--spacing-scale-8) var(--spacing-scale-12);
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-8);
+  width: 100%;
+}
+.timer {
+  display: flex;
+  gap: var(--spacing-scale-4);
+}
+
+/* 인증 완료 */
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-12);
+  width: 100%;
+  padding: var(--spacing-scale-20) var(--spacing-scale-16);
+  border-radius: var(--radius-scale-12);
+  background: var(--surface-neutral-secondary);
+}
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-2);
+}

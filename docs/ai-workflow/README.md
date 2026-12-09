@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1. 조사 | [prompts/01-research.md](prompts/01-research.md) | [reports/01-research.md](reports/01-research.md) | 01 · 02 · 03 |
 | 2. 결정 | [prompts/02-decision.md](prompts/02-decision.md) | [reports/02-decision.md](reports/02-decision.md) | 04 · 05 · 06 · 07 · 09 |
-| 3. 생성 | [prompts/03-generation.md](prompts/03-generation.md) | [reports/03-generation.md](reports/03-generation.md) | 08 · 10 · 14 |
+| 3. 생성 | [prompts/03-generation.md](prompts/03-generation.md) | [reports/03-generation.md](reports/03-generation.md) | 08 · 10 · 14 · 17 |
 | 4. 검증 | [prompts/04-verification.md](prompts/04-verification.md) | [reports/04-verification.md](reports/04-verification.md) (PASS · FAIL · WARNING · NOT TESTED · N/A) | 11 · 12 · 13 · 15 · 16 |
 
 - 4단계 파일은 아래 번호별 기록(`상세/`)을 단계로 묶은 것입니다. 번호별 원본은 그대로 보존합니다.
@@ -49,6 +49,7 @@
 | 14 | 매물 사진 무료 사진으로 교체 | [14](prompts/상세/14-무료사진-교체.md) | [14](reports/상세/14-무료사진-교체.md) | [8장](evidence/14-무료사진-8장.png) · [화면](evidence/14-무료사진-홈펼침.jpg) | ✅ 8장 교체 · 출처 기록 · ⏳ Figma 반영 · 캠퍼스 배경 출처 확인 |
 | 15 | GitHub 업로드 | [15](prompts/상세/15-GitHub-업로드.md) | [15](reports/상세/15-GitHub-업로드.md) | [검사 결과](evidence/15-검사-결과.md) · 최종 캡처 5장 | ✅ Push 완료 (3f549e5, 133개 파일) |
 | 16 | GitHub Pages 배포 · 과제 형식 정리 | [16](prompts/상세/16-Pages-배포-과제형식.md) | [4단계 검증 보고](reports/04-verification.md) | [폰](evidence/16-배포사이트-폰-402.jpg) · [PC](evidence/16-배포사이트-PC-1920.jpg) | ✅ 배포 · 사이트 확인 |
+| 17 | 하단바 작동 · Figma 화면 모두 연결 | [17](prompts/상세/17-화면-연결.md) | [17](reports/상세/17-화면-연결.md) | `17-구현-*` 21장 | ✅ 구현 · 검사 (테스트 22/22) · ⏳ Commit · Push · 재배포 승인 대기 |
 
 이전 기록(보존): [작업기록/01-구현준비-보고.md](../../작업기록/01-구현준비-보고.md)
 

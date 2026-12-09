@@ -1,0 +1,58 @@
+/* 입력 화면 Body: pt 16 · 좌우 16 · 항목 사이 20 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-20);
+  padding: var(--spacing-scale-16) var(--spacing-scale-16) var(--spacing-scale-20);
+}
+.chips {
+  gap: var(--spacing-scale-8);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-6);
+}
+.previewLabel {
+  color: var(--foreground-neutral-tertiary);
+}
+.previewPrice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+.percent {
+  color: var(--foreground-danger-primary);
+}
+.strike {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* 완료 화면 Body: 가운데 정렬, 아래 32 */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-20);
+  min-height: 100%;
+  padding: 0 var(--spacing-scale-16) var(--spacing-scale-32);
+}
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-8);
+  text-align: center;
+  color: var(--foreground-neutral-primary);
+}
+.sub {
+  color: var(--foreground-neutral-secondary);
+}
+.saved {
+  font-weight: var(--x-badge-weight);
+  color: var(--foreground-danger-primary);
+}

@@ -1,0 +1,173 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+/* 브라우저 기본 <dialog> 모양 지우기 (위치 · 크기는 아래 .sheet · .dialog) */
+.native {
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+.scrimSheet,
+.scrimDialog {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-overlay-scrim);
+  animation: fade var(--motion-sheet) ease-out both;
+}
+.scrimSheet {
+  background: var(--x-scrim-sheet);
+}
+
+/* 바텀시트: 위쪽 반경 20, 아래 홈 바 자리까지 흰색 */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - var(--size-status-bar));
+  padding-bottom: var(--size-home-bar);
+  border-radius: var(--radius-scale-20) var(--radius-scale-20) 0 0;
+  background: var(--surface-neutral-primary);
+  outline: none;
+  animation: rise var(--motion-sheet) ease-out both;
+}
+.handleArea {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-scale-8) 0 var(--spacing-scale-4);
+}
+.handle {
+  width: var(--x-sheet-handle-width);
+  height: var(--spacing-scale-4);
+  border-radius: var(--radius-scale-full);
+  background: var(--border-neutral-primary);
+}
+.titleArea {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-scale-12) var(--spacing-scale-16) var(--spacing-scale-16);
+  color: var(--foreground-neutral-primary);
+}
+.titleArea h2 {
+  flex: 1 0 0;
+}
+/* 보이는 아이콘 24, 터치 영역 44 */
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+  margin: calc((var(--size-icon-24) - var(--size-hit)) / 2);
+}
+.close img {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+}
+.sheetContent {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sheetFooter {
+  display: flex;
+  gap: var(--spacing-scale-8);
+  padding: var(--spacing-scale-20) var(--spacing-scale-16) var(--spacing-scale-12);
+}
+.sheetFooter > button {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* 다이얼로그: 폭 320, 반경 20, 가운데 */
+.dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-8);
+  width: min(var(--x-dialog-width), calc(100% - 2 * var(--spacing-scale-20)));
+  padding: var(--spacing-scale-32) var(--spacing-scale-20) var(--spacing-scale-20);
+  border-radius: var(--radius-scale-20);
+  background: var(--surface-neutral-primary);
+  text-align: center;
+  outline: none;
+  transform: translate(-50%, -50%);
+  animation: pop var(--motion-sheet) ease-out both;
+}
+.dialogTitle {
+  color: var(--foreground-neutral-primary);
+}
+.dialogText {
+  color: var(--foreground-neutral-secondary);
+  white-space: pre-line;
+}
+.dialogActions {
+  display: flex;
+  gap: var(--spacing-scale-8);
+  padding-top: var(--spacing-scale-20);
+}
+.dialogActions > button {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: var(--pos-toast-bottom);
+  z-index: 40;
+  padding: var(--spacing-scale-8) var(--spacing-scale-16);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-overlay-strong);
+  color: var(--foreground-inverse-primary);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: toast 2s ease-out forwards;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+}
+@keyframes toast {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrimSheet,
+  .scrimDialog,
+  .sheet,
+  .dialog {
+    animation: none;
+  }
+}

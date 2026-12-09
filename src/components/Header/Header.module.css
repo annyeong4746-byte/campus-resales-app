@@ -54,3 +54,8 @@
   align-items: center;
   margin-right: calc(-1 * var(--spacing-scale-12));
 }
+
+/* 흰 화면 (탭 화면): 학교 이름 진한 글자 */
+.schoolDark {
+  color: var(--foreground-neutral-primary);
+}
