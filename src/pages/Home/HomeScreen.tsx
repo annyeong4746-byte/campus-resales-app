@@ -9,6 +9,7 @@ import { Header } from '../../components/Header/Header';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { TabsCategory } from '../../components/Tabs/TabsCategory';
 import { bargains, categories, recommended, urgentRequests } from '../../data/home';
+import { useDragScroll } from '../../hooks/useDragScroll';
 import { HomeIndicator, StatusBar } from '../../layout/PhoneFrame';
 import styles from './HomeScreen.module.css';
 
@@ -30,6 +31,8 @@ export function HomeScreen() {
   const [tab, setTab] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const dragStartY = useRef<number | null>(null);
+  const urgentRef = useDragScroll<HTMLElement>();
+  const bargainRef = useDragScroll<HTMLDivElement>();
 
   // 접을 때 목록을 맨 위로
   useEffect(() => {
@@ -73,7 +76,7 @@ export function HomeScreen() {
         <div className={styles.scrim} />
         <StatusBar theme="onImage" className={styles.statusBar} />
         <Header theme="onImage" className={styles.header} />
-        <section className={styles.urgentRow} aria-label="지금 급구">
+        <section ref={urgentRef} className={styles.urgentRow} aria-label="지금 급구">
           {urgentRequests.map((item) => (
             <CardUrgent key={item.id} item={item} />
           ))}
@@ -102,7 +105,7 @@ export function HomeScreen() {
         <div ref={scrollRef} className={styles.list}>
           <section className={styles.bargains} aria-labelledby="sec-bargains">
             <SectionHeader id="sec-bargains" title="오늘의 알뜰 매물" to="/products" />
-            <div className={styles.smallRow}>
+            <div ref={bargainRef} className={styles.smallRow}>
               {bargains.map((item) => (
                 <CardProductSmall key={item.id} item={item} />
               ))}

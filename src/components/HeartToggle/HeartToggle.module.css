@@ -39,5 +39,5 @@
 }
 
 .liked {
-  color: var(--foreground-inverse-primary);
+  color: var(--foreground-danger-primary);
 }

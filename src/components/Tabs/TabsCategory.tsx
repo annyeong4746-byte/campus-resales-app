@@ -1,3 +1,4 @@
+import { useDragScroll } from '../../hooks/useDragScroll';
 import styles from './TabsCategory.module.css';
 
 type Props = {
@@ -12,8 +13,9 @@ type Props = {
  * 선택 탭: 진한 글자 + 아래 2px 선. 넘치는 탭은 가로 스크롤.
  */
 export function TabsCategory({ items, selected, onSelect, className }: Props) {
+  const rowRef = useDragScroll<HTMLDivElement>();
   return (
-    <div role="tablist" aria-label="카테고리" className={[styles.tabs, className].filter(Boolean).join(' ')}>
+    <div ref={rowRef} role="tablist" aria-label="카테고리" className={[styles.tabs, className].filter(Boolean).join(' ')}>
       {items.map((label, i) => {
         const isSelected = i === selected;
         return (

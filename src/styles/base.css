@@ -83,3 +83,15 @@ select {
   font: inherit;
   color: inherit;
 }
+
+/* PC 마우스로 끌어서 좌우 스크롤하는 줄 (useDragScroll, 보고 18) */
+@media (pointer: fine) {
+  [data-drag-scroll] {
+    cursor: grab;
+  }
+}
+[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
