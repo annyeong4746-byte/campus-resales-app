@@ -115,7 +115,7 @@
   --size-screen-height: 874px;
   --size-status-bar: 54px;
   --size-home-bar: 24px;
-  --size-header: 40px;
+  --size-header: 40px; /* Figma Header 40. 보고 19: 홈 펼침도 40으로 맞춰 모든 화면 아이콘 위치 통일 */
   --size-hit: 44px;               /* 아이콘 버튼 · 뒤로가기 터치 영역 */
   --size-icon-24: 24px;
   --size-icon-20: 20px;
@@ -140,6 +140,7 @@
   --size-navbar-indicator-height: 46px;
   --size-navbar-icon-row: 30px;
   --size-badge: 11px;
+  --size-chat-badge: 20px; /* 보고 19: 채팅 목록 새 메시지 표시 (11 → 20) */
   --size-dot: 3px;
 
   /* 화면 안 위치 (Figma y 좌표) */

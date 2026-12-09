@@ -5,10 +5,11 @@ import chevron16 from '../../assets/icons/chevron-right-16.svg';
 import commentSmall from '../../assets/icons/comment-small.svg';
 import eyeSmall from '../../assets/icons/eye-small.svg';
 import heart24 from '../../assets/icons/heart-24.svg';
-import heartFill from '../../assets/icons/heart-fill-22.svg';
+import heartSolid from '../../assets/icons/heart-solid-24.svg';
 import heartSmall from '../../assets/icons/heart-small-gray.svg';
 import share24 from '../../assets/icons/share-24.svg';
 import { Avatar } from '../../components/Avatar/Avatar';
+import { MaskIcon } from '../../components/Icon/MaskIcon';
 import { Button } from '../../components/Button/Button';
 import { CardProductSmall } from '../../components/Card/CardProduct';
 import { HeaderAction, SubHeader } from '../../components/Header/SubHeader';
@@ -84,7 +85,7 @@ export function ProductDetailScreen() {
         ) : (
           <FooterBar className={styles.purchaseBar}>
             <button type="button" className={styles.like} aria-pressed={liked} aria-label={liked ? '찜 취소' : '찜하기'} onClick={() => setLiked(!liked)}>
-              <img src={liked ? heartFill : heart24} alt="" className={styles.likeIcon} />
+              {liked ? <MaskIcon src={heartSolid} width="var(--size-icon-24)" className={styles.likeOn} /> : <img src={heart24} alt="" className={styles.likeIcon} />}
             </button>
             <Button variant="outlined" size="large" label="채팅하기" showIcon={false} onClick={() => navigate('/chat/room')} />
             <Button variant="alternative" size="large" label="구매하기" showIcon={false} onClick={() => navigate('/buy')} />

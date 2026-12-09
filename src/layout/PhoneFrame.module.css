@@ -34,6 +34,8 @@
 
 /* ── 상태바 (OS) ─────────────────────── */
 .statusBar {
+  /* 보고 19: 내용이 길어도 상태바가 눌려 줄어들지 않게 */
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;

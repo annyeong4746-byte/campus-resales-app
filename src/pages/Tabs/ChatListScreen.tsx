@@ -32,7 +32,7 @@ export function ChatListScreen() {
                   <span className={`${styles.chatLast} ${c.unread ? styles.chatLastUnread : ''} Body-Medium-Small`}>{c.last}</span>
                 </span>
                 {c.unread ? (
-                  <span className={`${styles.badge} Caption-Badge-Tiny`} aria-label={`안 읽은 메시지 ${c.unread}개`}>
+                  <span className={`${styles.badge} Label-Strong-Small`} aria-label={`안 읽은 메시지 ${c.unread}개`}>
                     {c.unread}
                   </span>
                 ) : null}

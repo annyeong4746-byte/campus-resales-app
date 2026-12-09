@@ -126,6 +126,10 @@
   height: var(--size-icon-24);
   object-fit: contain;
 }
+/* 찜한 하트: 메인 화면 카드와 같은 빨강으로 꽉 채움 (보고 19) */
+.likeOn {
+  color: var(--foreground-danger-primary);
+}
 .toast {
   position: absolute;
   left: 50%;

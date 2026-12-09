@@ -214,9 +214,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--size-badge);
-  height: var(--size-badge);
-  border-radius: var(--radius-scale-10);
+  min-width: var(--size-chat-badge);
+  height: var(--size-chat-badge);
+  padding: 0 var(--spacing-scale-6);
+  border-radius: var(--size-chat-badge);
   background: var(--surface-danger-primary);
   color: var(--foreground-inverse-primary);
 }
