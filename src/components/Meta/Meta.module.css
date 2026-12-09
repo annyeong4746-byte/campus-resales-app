@@ -1,0 +1,25 @@
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-4);
+  white-space: nowrap;
+}
+
+.secondary {
+  color: var(--foreground-neutral-secondary);
+}
+
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.timeIcon {
+  width: var(--size-icon-12);
+  height: var(--size-icon-12);
+}
+
+/* Icon/Heart Small · Chat Small: 14×13 (Figma) */
+.countIcon {
+  width: var(--spacing-scale-14);
+  height: calc(var(--spacing-scale-12) + var(--size-border));
+}

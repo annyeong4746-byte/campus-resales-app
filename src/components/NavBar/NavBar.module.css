@@ -1,0 +1,84 @@
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-6);
+  width: var(--size-navbar-width);
+  /* 좁은 화면(360)에서는 양옆 8까지 넓혀 항목 폭 64를 지킴 (07 보고 A10) */
+  max-width: calc(100% - 2 * var(--spacing-scale-8));
+  padding: var(--x-navbar-padding-block) var(--spacing-scale-6);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-overlay-strong);
+  /* elevation/glass/nav (하단바 전용) */
+  backdrop-filter: blur(var(--elevation-glass-nav));
+}
+
+/* 라임 Indicator: 64×46, 반경은 07 보고 A3대로 full */
+.indicator {
+  position: absolute;
+  left: var(--spacing-scale-6);
+  top: var(--x-navbar-padding-block);
+  width: var(--size-navbar-item);
+  height: var(--size-navbar-indicator-height);
+  border-radius: var(--radius-scale-full);
+  background: var(--surface-brand-primary);
+  transition: transform var(--motion-nav-indicator);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}
+
+/* NavItem: 바탕 없음 (DESIGN.md Don't) */
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-navbar-item);
+  height: var(--size-navbar-indicator-height);
+  flex-shrink: 0;
+  border-radius: var(--radius-scale-full);
+  color: var(--foreground-inverse-secondary);
+}
+
+.wide {
+  flex: 1 0 0;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.selected {
+  color: var(--foreground-neutral-primary);
+}
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-navbar-icon-row);
+}
+
+.item:focus-visible {
+  outline-color: var(--surface-brand-primary);
+  outline-offset: 0;
+}
+
+/* ── 360보다 좁은 화면 (보고 13, D-3) ──────────────
+ * 5개 항목을 같은 폭으로 나누고 Indicator도 그 폭에 맞춤.
+ * 360 이상은 위 Figma 값 그대로. */
+@media (max-width: 359px) {
+  .item,
+  .wide {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .indicator {
+    width: calc((100% - 2 * var(--spacing-scale-6) - 4 * var(--spacing-scale-6)) / 5);
+  }
+}

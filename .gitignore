@@ -1,0 +1,19 @@
+﻿node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# 번개장터에서 캡처한 옛 매물 사진 (저작권 · 개인정보 문제로 업로드 금지, 보고 14)
+_백업-번개장터사진-업로드금지/
+
+# 옛 매물 사진이 찍힌 캡처 (로컬에만 보존, 보고 15)
+docs/ai-workflow/evidence/01-figma-home-2241-1248.png
+docs/ai-workflow/evidence/07-figma-home-expanded-2639-5731.png
+docs/ai-workflow/evidence/08-*.jpg
+docs/ai-workflow/evidence/11-*.jpg
+docs/ai-workflow/evidence/11-*.png
+docs/ai-workflow/evidence/13-*.jpg

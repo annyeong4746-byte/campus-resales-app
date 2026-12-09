@@ -1,0 +1,86 @@
+.page {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--surface-neutral-secondary);
+}
+
+/* 폰: 폭에 맞춤, 높이는 화면 높이 */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: var(--size-screen-width);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--surface-neutral-primary);
+}
+
+/* PC (넓고 높은 화면): Figma 크기 그대로 가운데 */
+@media (min-width: 600px) and (min-height: 920px) {
+  .page {
+    align-items: center;
+  }
+  .phone {
+    height: var(--size-screen-height);
+    border-radius: var(--x-phone-radius);
+    box-shadow: var(--elevation-shadow-card);
+  }
+}
+@media (min-width: 600px) and (max-height: 919px) {
+  .phone {
+    height: min(100dvh, var(--size-screen-height));
+  }
+}
+
+/* ── 상태바 (OS) ─────────────────────── */
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-status-bar);
+  /* Figma: 시간 왼쪽 24, 아이콘 오른쪽 16 */
+  padding: 0 var(--spacing-scale-16) 0 calc(var(--spacing-scale-20) + var(--spacing-scale-4));
+}
+.statusOnImage {
+  color: var(--foreground-inverse-primary);
+}
+.statusLight {
+  color: var(--foreground-neutral-primary);
+  background: var(--surface-neutral-primary);
+}
+.time {
+  font-family: -apple-system, 'SF Pro', system-ui, sans-serif;
+  font-size: var(--x-os-time-font);
+  line-height: var(--x-os-time-line);
+  font-weight: var(--font-weight-semibold);
+}
+.levels {
+  width: var(--x-status-levels-width);
+  height: var(--x-status-levels-height);
+}
+
+/* ── 홈 바 (OS) ─────────────────────── */
+.homeBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--size-home-bar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 30;
+}
+.homeBarGray,
+.homeBarDark {
+  width: var(--x-os-home-indicator-width);
+  height: var(--x-os-home-indicator-height);
+  border-radius: var(--radius-scale-20);
+}
+.homeBarGray {
+  background: var(--x-os-home-indicator);
+}
+.homeBarDark {
+  background: var(--foreground-neutral-primary);
+}

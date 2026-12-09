@@ -1,0 +1,157 @@
+/*
+ * 캠퍼스마켓 디자인 토큰
+ * 원본: Figma 변수 · 스타일 (파일 Cey1gMsEttmVymiCJlpdeU) + DESIGN.md Frontmatter
+ * 이름은 DESIGN.md의 Semantic 이름 그대로입니다. Atomic 값은 두지 않습니다.
+ * 컴포넌트 CSS에서는 이 파일의 변수만 씁니다 (hex · px 직접 값 금지).
+ */
+
+:root {
+  /* ── Color · surface ───────────────────────────── */
+  --surface-neutral-primary: #ffffff;
+  --surface-neutral-pressed: #f3f3f5;
+  --surface-neutral-disabled: #f3f3f5;
+  --surface-neutral-secondary: #f3f3f5;
+  --surface-neutral-inverse: #2b3444;
+  --surface-neutral-inverse-pressed: #1a1b23;
+  --surface-brand-primary: #d1f043;
+  --surface-brand-primary-pressed: #b1cd2e;
+  --surface-brand-subtle: #f1fbe5;
+  /* 12-09 사용자 결정(보고 12): 대비 4.5:1 이상 위해 #fa5252 → Red600 #d13e3f (흰 글자 4.70:1). DESIGN.md · Figma는 아직 옛 값 */
+  --surface-danger-primary: #d13e3f;
+  --surface-danger-primary-pressed: #b53233; /* 기본보다 진하게 (새 값, 6.05:1) */
+  --surface-danger-subtle: #ffefed;
+  /* overlay: Atomic Neutral900(#1a1b23)에 Figma 변수의 투명도를 적용한 값 */
+  --surface-overlay-scrim: rgba(26, 27, 35, 0.35);
+  --surface-overlay-strong: rgba(26, 27, 35, 0.9);
+  /* surface-overlay-glass · surface-overlay-subtle: 투명도 값 미확인, 홈에서 쓰지 않아 두지 않음 */
+
+  /* ── Color · foreground ────────────────────────── */
+  --foreground-neutral-primary: #1a1b23;
+  --foreground-neutral-secondary: #666666;
+  --foreground-neutral-tertiary: #767676;
+  --foreground-neutral-disabled: #989898;
+  --foreground-neutral-muted: #bbbbbb;
+  --foreground-inverse-primary: #ffffff;
+  --foreground-inverse-secondary: #dfdfdf;
+  --foreground-brand-primary: #d1f043;
+  --foreground-brand-strong: #4c5a06;
+  --foreground-danger-primary: #d13e3f; /* 보고 12: 흰 바탕 4.70:1 */
+  --foreground-rating-filled: #ffb020;
+  --foreground-rating-empty: #dfdfdf;
+
+  /* ── Color · border ────────────────────────────── */
+  --border-neutral-primary: #dfdfdf;
+  --border-neutral-subtle: #f3f3f5;
+  --border-neutral-inverse: #2b3444;
+
+  /* ── Spacing ───────────────────────────────────── */
+  --spacing-scale-0: 0px;
+  --spacing-scale-2: 2px;
+  --spacing-scale-4: 4px;
+  --spacing-scale-6: 6px;
+  --spacing-scale-8: 8px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-12: 12px;
+  --spacing-scale-14: 14px;
+  --spacing-scale-16: 16px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-32: 32px;
+
+  /* ── Radius ────────────────────────────────────── */
+  --radius-scale-10: 10px;
+  --radius-scale-12: 12px;
+  --radius-scale-16: 16px;
+  --radius-scale-20: 20px;
+  --radius-scale-full: 9999px;
+
+  /* ── Elevation ─────────────────────────────────── */
+  --elevation-shadow-card: 0 4px 8px rgba(26, 27, 35, 0.16);
+  --elevation-shadow-sheet: 0 -2px 12px rgba(26, 27, 35, 0.16);
+  --elevation-blur-glass: 16px;
+  --elevation-blur-scrim: 10px;
+  --elevation-glass-nav: 4px;
+
+  /* ── Typography (Pretendard) ───────────────────── */
+  --font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* ── Motion (DESIGN.md) ────────────────────────── */
+  --motion-nav-indicator: 300ms ease-out;
+  --motion-home-expand: 350ms ease-out;
+
+  /*
+   * ── 토큰 밖 값 (Figma에 있지만 DESIGN.md 토큰이 아닌 값) ──
+   * 07 보고 A1~A4 · A11. 바꾸려면 디자인 시스템 결정이 필요합니다.
+   */
+  --x-home-section-gap: 38px;            /* A1 매물 섹션 사이 */
+  --x-navbar-padding-block: 5px;          /* A2 하단바 위아래 패딩 */
+  --x-glass-card-surface: rgba(239, 239, 239, 0.1);   /* A4 바로가기 카드 유리 바탕 */
+  --x-glass-card-divider: rgba(223, 223, 223, 0.18);  /* A4 바로가기 카드 구분선 */
+  --x-nav-request-icon: 26px;             /* Icon/Request 26×20 */
+  --x-status-levels-width: 85.329px;      /* OS 상태바 아이콘 (규칙 제외) */
+  --x-status-levels-height: 13px;
+  --x-os-home-indicator-width: 134px;
+  --x-os-home-indicator-height: 6px;
+  --x-os-time-font: 17px;
+  --x-os-time-line: 22px;
+  --x-shortcut-rental-gap: 5px;          /* Item/Rental 글자와 그림 사이 */
+  --x-shortcut-image: 38px;               /* 바로가기 그림 자리 */
+  --x-shortcut-rental-img: 27px;
+  --x-shortcut-image-compact: 28px;      /* 360보다 좁은 화면 전용 (보고 13) */
+  --x-shortcut-box-compact: 24px;        /* 〃 */
+  --x-urgent-card-shadow: 0 4px 4px rgba(0, 0, 0, 0.16); /* Card/Urgent drop-shadow (Figma 값) */
+  --x-phone-radius: 44px;                 /* A11 PC 폰 틀 모서리 */
+  --x-os-home-indicator: #3e3e3e;         /* OS 영역 (규칙 제외) */
+  --x-fade-white-0: rgba(255, 255, 255, 0);
+  --x-fade-white-50: rgba(255, 255, 255, 0.5);
+
+  /*
+   * ── 크기 (Figma 측정값) ──
+   * 간격 · 반경이 아니라 부품의 폭 · 높이입니다.
+   */
+  --size-screen-width: 402px;
+  --size-screen-height: 874px;
+  --size-status-bar: 54px;
+  --size-home-bar: 24px;
+  --size-header: 40px;
+  --size-hit: 44px;               /* 아이콘 버튼 · 뒤로가기 터치 영역 */
+  --size-icon-24: 24px;
+  --size-icon-20: 20px;
+  --size-icon-12: 12px;
+  --size-school-check: 15px;
+  --size-border: 1px;
+  --size-border-tab: 2px;
+  --size-focus-ring: 2px;
+  --size-tabs: 48px;
+  --size-urgent-card-width: 331px;
+  --size-urgent-card-height: 153px;
+  --size-urgent-title-width: 243px;
+  --size-shortcut-height: 54px;
+  --size-shortcut-text: 94px;
+  --size-product-small-width: 105px;
+  --size-product-small-image: 104px;
+  --size-product-large-height: 256px;
+  --size-product-large-image: 180px;
+  --size-section-header: 38px;
+  --size-navbar-width: 360px;
+  --size-navbar-item: 64px;
+  --size-navbar-indicator-height: 46px;
+  --size-navbar-icon-row: 30px;
+  --size-badge: 11px;
+  --size-dot: 3px;
+
+  /* 화면 안 위치 (Figma y 좌표) */
+  --pos-urgent-top: 96px;
+  --pos-shortcut-top: 268px;
+  --pos-sheet-top: 341px;
+  --pos-sheet-expanded-top: 96px;
+  --pos-scrim-height: 391px;
+  --pos-bg-height: 358px;
+  --pos-navbar-left: 21px;
+  --pos-navbar-bottom: 32px;      /* 874 - (786 + 56) */
+  --size-bottom-fade: 54px;
+  --pos-bottom-fade-bottom: -4px; /* Figma top 824, 높이 54 → 화면 아래로 4 넘침 */
+  --size-list-bottom-space: 170px; /* DESIGN.md 목록 아래 여백 */
+}

@@ -1,0 +1,29 @@
+.urgent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-0);
+  height: var(--size-icon-20);
+  padding: 0 var(--spacing-scale-4);
+  border-radius: var(--radius-scale-full);
+  color: var(--foreground-danger-primary);
+  white-space: nowrap;
+}
+
+/* Figma: 15×16 자리 안에 5%/13% 여백을 둔 3D 아이콘 */
+.urgentIcon {
+  width: var(--spacing-scale-14);
+  height: var(--spacing-scale-14);
+  object-fit: contain;
+  margin-right: var(--spacing-scale-2);
+}
+
+.discount {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-scale-2) var(--spacing-scale-10);
+  background: var(--surface-overlay-strong);
+  color: var(--foreground-brand-primary);
+  border-top-left-radius: var(--radius-scale-10);
+  border-bottom-right-radius: var(--radius-scale-10);
+  white-space: nowrap;
+}

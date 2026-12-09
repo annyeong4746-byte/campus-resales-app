@@ -1,0 +1,127 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  height: var(--size-shortcut-height);
+  padding: var(--spacing-scale-8) calc(var(--spacing-scale-20) + var(--spacing-scale-4));
+  border-radius: var(--radius-scale-20);
+  background: var(--x-glass-card-surface);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-radius: var(--radius-scale-10);
+}
+
+/* Figma: Item/Free 폭 130 · 간격 8, Item/Rental 폭 127 · 간격 5 */
+.free {
+  gap: var(--spacing-scale-8);
+}
+.rental {
+  gap: var(--x-shortcut-rental-gap);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  width: var(--size-shortcut-text);
+}
+
+.title {
+  color: var(--foreground-inverse-primary);
+}
+
+.sub {
+  color: var(--foreground-inverse-secondary);
+  text-align: center;
+}
+
+.divider {
+  width: var(--size-border);
+  height: var(--spacing-scale-20);
+  background: var(--x-glass-card-divider);
+  flex-shrink: 0;
+}
+
+/* Box_perspective_matte: 30×30, 17.93° 회전 */
+.boxWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--x-shortcut-image);
+  height: var(--x-shortcut-image);
+}
+.box {
+  width: calc(var(--spacing-scale-32) - var(--spacing-scale-2));
+  height: calc(var(--spacing-scale-32) - var(--spacing-scale-2));
+  transform: rotate(17.93deg);
+}
+
+/* Image/Shortcut/Rental: 38×38 */
+.rentalImage {
+  position: relative;
+  width: var(--x-shortcut-image);
+  height: var(--x-shortcut-image);
+  flex-shrink: 0;
+}
+.rentalImg {
+  position: absolute;
+  left: var(--spacing-scale-2);
+  top: var(--spacing-scale-6);
+  width: var(--x-shortcut-rental-img);
+  height: var(--x-shortcut-rental-img);
+  object-fit: cover;
+  transform: rotate(15deg);
+}
+.clock {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--spacing-scale-16);
+  height: var(--spacing-scale-16);
+  object-fit: contain;
+}
+
+/* ── 360보다 좁은 화면 (보고 13, D-3) ──────────────
+ * 402 · 360 이상 화면은 위 Figma 값 그대로.
+ * 좁은 화면에서만 안쪽 여백 · 그림을 줄여 카드 안에 들어오게 함.
+ * (미디어 쿼리에는 CSS 변수를 못 써서 px 예외) */
+@media (max-width: 359px) {
+  .card {
+    padding-inline: var(--spacing-scale-12);
+    gap: var(--spacing-scale-6);
+  }
+  .free,
+  .rental {
+    gap: var(--spacing-scale-4);
+  }
+  .boxWrap,
+  .rentalImage {
+    width: var(--x-shortcut-image-compact);
+    height: var(--x-shortcut-image-compact);
+  }
+  .box {
+    width: var(--x-shortcut-box-compact);
+    height: var(--x-shortcut-box-compact);
+  }
+  .rentalImg {
+    width: var(--spacing-scale-20);
+    height: var(--spacing-scale-20);
+    left: var(--spacing-scale-2);
+    top: var(--spacing-scale-4);
+  }
+  .clock {
+    width: var(--spacing-scale-12);
+    height: var(--spacing-scale-12);
+  }
+}
+/* 더 좁으면(폴드 바깥 화면 등) 장식 그림은 숨기고 글자를 지킴 */
+@media (max-width: 335px) {
+  .boxWrap,
+  .rentalImage {
+    display: none;
+  }
+}

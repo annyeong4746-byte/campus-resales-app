@@ -1,0 +1,30 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-hit);
+  height: var(--size-hit);
+  flex-shrink: 0;
+  border-radius: var(--radius-scale-full);
+}
+
+.icon {
+  width: var(--size-icon-24);
+  height: var(--size-icon-24);
+}
+
+/* Badge/Notification (2218:1180): 11×11, 아이콘 버튼 기준 x 22, y 12 */
+.badge {
+  position: absolute;
+  left: calc(var(--spacing-scale-20) + var(--spacing-scale-2));
+  top: var(--spacing-scale-12);
+  width: var(--size-badge);
+  height: var(--size-badge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-scale-10);
+  background: var(--surface-danger-primary);
+  color: var(--foreground-inverse-primary);
+}

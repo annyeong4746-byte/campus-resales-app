@@ -1,0 +1,56 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-header);
+  padding: 0 var(--spacing-scale-16);
+}
+
+/* 홈 펼침 (Frame 422): 뒤로가기 줄 높이 44 */
+.withBack {
+  height: var(--size-hit);
+  padding-left: 0;
+}
+
+.school {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-4);
+  color: var(--foreground-inverse-primary);
+  border-radius: var(--radius-scale-10);
+}
+
+/* 학교 인증 체크 15×15 */
+.check {
+  width: var(--size-school-check);
+  height: var(--size-school-check);
+}
+
+/* 아래 화살표: 오른쪽 화살표를 90° 돌림 (Figma 동일) */
+.caret {
+  width: var(--spacing-scale-6);
+  height: var(--spacing-scale-10);
+  /* Figma: 글자 끝에서 14 뒤, 8×4 */
+  margin-left: var(--spacing-scale-10);
+  transform: rotate(90deg) scale(0.6667, 0.8);
+}
+
+.back {
+  width: var(--size-hit);
+  height: var(--size-hit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backIcon {
+  width: var(--size-hit);
+  height: var(--size-hit);
+}
+
+/* Figma: 120 폭 상자에 44 버튼 3개 → 오른쪽으로 12 넘침 */
+.actions {
+  display: flex;
+  align-items: center;
+  margin-right: calc(-1 * var(--spacing-scale-12));
+}

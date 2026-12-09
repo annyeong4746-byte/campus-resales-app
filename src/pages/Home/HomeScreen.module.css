@@ -1,0 +1,200 @@
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-neutral-primary);
+}
+
+/* ── 사진 위 영역 ─────────────────────── */
+.hero {
+  position: absolute;
+  inset: 0;
+}
+
+.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--pos-bg-height);
+  object-fit: cover;
+}
+
+/* overlay-scrim + elevation/blur/scrim (Figma 블러 10 = CSS 5) */
+.scrim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--pos-scrim-height);
+  background: var(--surface-overlay-scrim);
+  backdrop-filter: blur(calc(var(--elevation-blur-scrim) / 2));
+}
+
+.statusBar {
+  position: relative;
+}
+
+.header {
+  position: relative;
+}
+
+/* 급구 카드: 가로 스크롤 (y 96) */
+.urgentRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--pos-urgent-top);
+  display: flex;
+  gap: var(--spacing-scale-16);
+  padding: 0 var(--spacing-scale-16) var(--spacing-scale-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--spacing-scale-16);
+  scrollbar-width: none;
+}
+.urgentRow::-webkit-scrollbar {
+  display: none;
+}
+
+/* 바로가기 카드 (y 268) */
+.shortcut {
+  position: absolute;
+  left: var(--spacing-scale-16);
+  right: var(--spacing-scale-16);
+  top: var(--pos-shortcut-top);
+}
+
+/* ── 펼침 상단 ─────────────────────── */
+.expandedTop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--pos-sheet-expanded-top);
+  z-index: 10;
+  background: var(--surface-neutral-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-home-expand);
+}
+.expanded .expandedTop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── 흰 시트 ─────────────────────── */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--pos-sheet-top);
+  height: calc(100% - var(--pos-sheet-expanded-top));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-neutral-primary);
+  border-radius: var(--radius-scale-20) var(--radius-scale-20) 0 0;
+  box-shadow: var(--elevation-shadow-sheet);
+  transform: translateY(0);
+  transition:
+    transform var(--motion-home-expand),
+    border-radius var(--motion-home-expand);
+  touch-action: pan-x;
+  z-index: 5;
+}
+.expanded .sheet {
+  transform: translateY(calc(var(--pos-sheet-expanded-top) - var(--pos-sheet-top)));
+  border-radius: 0;
+  touch-action: auto;
+}
+
+.tabs {
+  flex-shrink: 0;
+  border-radius: inherit;
+}
+
+/* 목록: 홈에서는 고정(끌면 펼침), 펼침에서는 스크롤 */
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--x-home-section-gap);
+  /* 탭 아래 첫 섹션까지: 홈 21 (y 389 → 410), 펼침 29 (y 144 → 173) */
+  padding-top: calc(var(--spacing-scale-20) + var(--size-border));
+  padding-bottom: var(--size-list-bottom-space);
+  overflow: hidden;
+  transition: padding-top var(--motion-home-expand);
+}
+.expanded .list {
+  padding-top: calc(var(--spacing-scale-20) + var(--spacing-scale-8) + var(--size-border));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.expanded .list::-webkit-scrollbar {
+  display: none;
+}
+
+.bargains,
+.recommended {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-6);
+  flex-shrink: 0;
+}
+
+.smallRow {
+  display: flex;
+  gap: var(--spacing-scale-8);
+  padding: 0 var(--spacing-scale-16);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.smallRow::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-scale-12);
+  row-gap: var(--spacing-scale-20);
+  padding: 0 var(--spacing-scale-16);
+}
+
+/* ── 아래 흰 그라데이션 · 하단바 ─────────────────────── */
+.bottomFade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pos-bottom-fade-bottom);
+  height: var(--size-bottom-fade);
+  background: linear-gradient(
+    to top,
+    var(--surface-neutral-primary) 26%,
+    var(--x-fade-white-50) 64.712%,
+    var(--x-fade-white-0) 92%
+  );
+  pointer-events: none;
+  z-index: 15;
+}
+
+.navbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pos-navbar-bottom);
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .list,
+  .expandedTop {
+    transition: none;
+  }
+}

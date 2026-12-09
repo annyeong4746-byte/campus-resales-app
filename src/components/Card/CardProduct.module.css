@@ -1,0 +1,102 @@
+.primary {
+  color: var(--foreground-neutral-primary);
+}
+.secondary {
+  color: var(--foreground-neutral-secondary);
+}
+.tertiary {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-scale-10);
+}
+.imageTop {
+  object-position: top;
+}
+
+/* ── Small ─────────────────────────────── */
+.small {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-4);
+  width: var(--size-product-small-width);
+  flex-shrink: 0;
+}
+
+.smallImageBox {
+  position: relative;
+  width: var(--size-product-small-image);
+  height: var(--size-product-small-image);
+}
+
+.smallImageBox > span:first-of-type {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.smallText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Figma: 제목 칸 높이 17 + 아래 2 */
+.smallText > h3 {
+  height: calc(var(--spacing-scale-16) + var(--size-border));
+  margin-bottom: var(--spacing-scale-2);
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.strike s {
+  text-decoration: line-through;
+}
+
+/* ── Large ─────────────────────────────── */
+.large {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-6);
+  min-width: 0;
+  height: var(--size-product-large-height);
+}
+
+.largeImageBox {
+  position: relative;
+  /* Figma: 179 폭 카드에 180 사진 (오른쪽으로 1 넘침) */
+  width: calc(100% + var(--size-border));
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  max-width: var(--size-product-large-image);
+}
+
+.largeMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-8);
+}
+
+.largeMeta {
+  width: var(--size-product-small-width);
+  flex-shrink: 0;
+}
+
+.counts {
+  flex: 1 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-12);
+}

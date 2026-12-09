@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  height: var(--size-section-header);
+  padding: 0 var(--spacing-scale-16);
+  color: var(--foreground-neutral-primary);
+}
+
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-section-header);
+}
+/* 보이는 줄 높이(38)는 유지, 눌리는 영역만 44 */
+.more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
+
+/* Frame 327: 38×32 */
+.arrow {
+  width: var(--size-section-header);
+  height: var(--spacing-scale-32);
+}
