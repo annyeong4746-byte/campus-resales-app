@@ -8,6 +8,7 @@ import { TextArea } from '../../components/Form/Form';
 import { SubHeader } from '../../components/Header/SubHeader';
 import { MaskIcon } from '../../components/Icon/MaskIcon';
 import { useFlow } from '../../data/flows';
+import { HOME_PATH } from '../Home/HomeScreen';
 import { FooterBar, Screen } from '../../layout/Screen';
 import styles from './Review.module.css';
 
@@ -46,8 +47,9 @@ export function ReviewScreen() {
             label="후기 보내기"
             showIcon={false}
             onClick={() => {
+              // 급구 대여 후기는 보내고 나면 홈으로 돌아갑니다
               if (rental) {
-                navigate(`/urgent/${from}/chat?returned=1`, { replace: true });
+                navigate(HOME_PATH, { replace: true });
                 return;
               }
               setDeal({ reviewed: true });
