@@ -15,6 +15,7 @@ import { BottomSheet, Toast } from '../../components/Overlay/Overlay';
 import { TagUrgent } from '../../components/Tag/Tag';
 import { FooterBar, Screen } from '../../layout/Screen';
 import chat from '../Deal/Chat.module.css';
+import { HOME_PATH } from '../Home/HomeScreen';
 import styles from './Urgent.module.css';
 
 type UrgentDetail = {
@@ -84,7 +85,7 @@ export function UrgentDetailScreen() {
 
   return (
     <Screen
-      header={<SubHeader title="급구 요청" />}
+      header={<SubHeader title="급구 요청" backTo={HOME_PATH} />}
       footer={
         <FooterBar className={styles.purchaseBar}>
           <button type="button" className={styles.like} aria-pressed={liked} aria-label={liked ? '찜 취소' : '찜하기'} onClick={() => setLiked(!liked)}>
