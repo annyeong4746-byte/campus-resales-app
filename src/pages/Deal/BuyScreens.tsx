@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import calculator from '../../assets/images/product-calculator.jpg';
 import kakao from '../../assets/images/pay-kakao.png';
 import naver from '../../assets/images/pay-naver.png';
@@ -14,6 +14,7 @@ import { SubHeader } from '../../components/Header/SubHeader';
 import { Divider, InfoList, InfoRow, Notice, ProductRow, SuccessMark } from '../../components/Info/Info';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { useFlow } from '../../data/flows';
+import { findProduct } from '../../data/home';
 import { FooterBar, Screen } from '../../layout/Screen';
 import styles from './Buy.module.css';
 
@@ -24,12 +25,26 @@ const METHODS = [
   { name: '계좌이체' },
 ] as const;
 
+/** 기본 상품: Figma 결제 화면 글 그대로 (공학용 계산기) */
+const DEFAULT_ITEM = { title: '공학용 계산기 카시오 정품', image: calculator, price: '12,000원' };
+
+/** 주소의 ?item=상품번호 로 결제할 상품을 찾습니다. 못 찾으면 계산기를 보여 줍니다 */
+function useBuyItem() {
+  const [params] = useSearchParams();
+  const id = params.get('item') ?? '';
+  const found = findProduct(id);
+  // p3(홈 카드)는 제목이 잘려 있어 상품 상세와 똑같이 계산기 원래 글을 씁니다
+  const item = !found || id === 'p3' || id === 'l5' ? DEFAULT_ITEM : { title: found.title, image: found.image, price: found.price };
+  return { id, ...item };
+}
+
 /** 바로 구매하기 · 결제 (2345:1802). 데모라 실제 결제는 일어나지 않습니다 */
 export function BuyScreen() {
   const navigate = useNavigate();
   const { deal, setDeal } = useFlow();
   const [method, setMethod] = useState(0);
   const [agreed, setAgreed] = useState(true);
+  const item = useBuyItem();
 
   return (
     <Screen
@@ -37,7 +52,7 @@ export function BuyScreen() {
         <>
           <SubHeader title="구매하기" />
           <div className={styles.productBar}>
-            <ProductRow image={calculator} title="공학용 계산기 카시오 정품" price="12,000원" />
+            <ProductRow image={item.image} title={item.title} price={item.price} />
           </div>
         </>
       }
@@ -46,12 +61,12 @@ export function BuyScreen() {
           <Button
             variant="alternative"
             size="large"
-            label="12,000원 결제하기"
+            label={`${item.price} 결제하기`}
             showIcon={false}
             disabled={!agreed}
             onClick={() => {
               setDeal({ paid: true, payMethod: METHODS[method].name });
-              navigate('/buy/done');
+              navigate(`/buy/done?item=${item.id}`);
             }}
           />
         </FooterBar>
@@ -84,7 +99,7 @@ export function BuyScreen() {
         <div className={styles.summary}>
           <InfoList>
             <InfoRow label="상품 금액" tone="secondary">
-              12,000원
+              {item.price}
             </InfoRow>
             <InfoRow label="거래 방식" tone="secondary">
               직거래 · {deal.place}
@@ -96,7 +111,7 @@ export function BuyScreen() {
           <Divider className={styles.strongLine} />
           <div className={styles.total}>
             <span className="Label-Strong-Default">총 결제 금액</span>
-            <span className="Price-Strong-XLarge">12,000원</span>
+            <span className="Price-Strong-XLarge">{item.price}</span>
           </div>
         </div>
       </section>
@@ -118,10 +133,11 @@ export function BuyScreen() {
 export function BuyDoneScreen() {
   const navigate = useNavigate();
   const { deal } = useFlow();
+  const item = useBuyItem();
   const steps = [
     { icon: chatSmall, title: '지금', text: '채팅에서 만날 시간·장소를 확인해요', now: true },
     { icon: meet14, title: `${deal.date} ${deal.time}`, text: `${deal.place}에서 물건을 직접 확인해요` },
-    { icon: check16Brand, title: '구매 확정', text: '확정하면 12,000원이 판매자에게 전달돼요' },
+    { icon: check16Brand, title: '구매 확정', text: `확정하면 ${item.price}이 판매자에게 전달돼요` },
   ];
   return (
     <Screen
@@ -142,9 +158,9 @@ export function BuyDoneScreen() {
           <div className={styles.receiptHead}>
             <div className={styles.receiptTitle}>
               <p className={`${styles.tertiary} Caption-Regular-Default`}>구매한 상품</p>
-              <p className="Heading-Section-Default">공학용 계산기 카시오 정품</p>
+              <p className="Heading-Section-Default">{item.title}</p>
             </div>
-            <img src={calculator} alt="" className={styles.receiptThumb} />
+            <img src={item.image} alt="" className={styles.receiptThumb} />
           </div>
           <Divider className={styles.strongLine} />
           <InfoList className={styles.receiptRows}>
@@ -161,7 +177,7 @@ export function BuyDoneScreen() {
           <Divider className={styles.strongLine} />
           <div className={styles.receiptTotal}>
             <span className="Body-Strong-Large">결제 금액</span>
-            <span className="Price-Strong-XLarge">12,000원</span>
+            <span className="Price-Strong-XLarge">{item.price}</span>
           </div>
           <p className={`${styles.safety} Caption-Regular-Default`}>
             <img src={shield18} alt="" className={styles.shield} />

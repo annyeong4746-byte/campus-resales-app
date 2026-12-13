@@ -88,7 +88,7 @@ export function ProductDetailScreen() {
               {liked ? <MaskIcon src={heartSolid} width="var(--size-icon-24)" className={styles.likeOn} /> : <img src={heart24} alt="" className={styles.likeIcon} />}
             </button>
             <Button variant="outlined" size="large" label="채팅하기" showIcon={false} onClick={() => navigate('/chat/room')} />
-            <Button variant="alternative" size="large" label="구매하기" showIcon={false} onClick={() => navigate('/buy')} />
+            <Button variant="alternative" size="large" label="구매하기" showIcon={false} onClick={() => navigate(`/buy?item=${id ?? ''}`)} />
           </FooterBar>
         )
       }
