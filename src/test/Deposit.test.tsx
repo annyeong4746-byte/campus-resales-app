@@ -47,3 +47,30 @@ describe('결제 방식 문구 (2026-12-17)', () => {
     expect(screen.queryByText('안전결제')).not.toBeInTheDocument();
   });
 });
+
+describe('채팅 목록 → 대여 채팅 (화학과 23)', () => {
+  it('화학과 23을 누르면 실험복 대여 채팅이 열리고, 반납 확인하면 정산 완료로 간다', async () => {
+    const user = userEvent.setup();
+    renderAt('#/chat');
+    await user.click(await screen.findByRole('link', { name: /화학과 23/ }));
+    await waitFor(() => expect(window.location.hash).toBe('#/urgent/u3/chat'));
+    expect(await screen.findByText('화학과 실험복 L사이즈')).toBeInTheDocument();
+    expect(screen.getByText('네 1시에 실험복 들고 갈게요!')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '반납 확인하기' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/urgent/u3/done'));
+    expect(await screen.findByText('반납이 확인됐어요')).toBeInTheDocument();
+  });
+
+  it('채팅 목록의 모든 대화방 주소가 화면이 있는 주소다 (없으면 홈으로 튕김)', async () => {
+    const list = renderAt('#/chat');
+    const hrefs = (await screen.findAllByRole('link')).map((a) => a.getAttribute('href') ?? '').filter((h) => h.startsWith('#/chat/') || h.startsWith('#/urgent/'));
+    list.unmount();
+    expect(hrefs).toHaveLength(5);
+    for (const href of hrefs) {
+      const view = renderAt(href);
+      await new Promise((r) => setTimeout(r, 0));
+      expect(window.location.hash).toBe(href);
+      view.unmount();
+    }
+  });
+});

@@ -34,6 +34,9 @@ type UrgentDetail = {
   place: string;
   item: string;
   amount: string;
+  /** 채팅에서 부르는 물건 이름 · 반납까지 남은 시간 */
+  short: string;
+  dueLeft: string;
 };
 
 /** u1은 Figma 급구 요청 상세(2565:3301) 글 그대로. u2는 홈 카드 글로 채운 예시 */
@@ -52,6 +55,8 @@ const DETAILS: UrgentDetail[] = [
     place: '학생회관 앞',
     item: 'C타입 노트북 충전기 (65W)',
     amount: '5,000원',
+    short: '충전기',
+    dueLeft: '3시간 55분',
   },
   {
     id: 'u2',
@@ -67,6 +72,26 @@ const DETAILS: UrgentDetail[] = [
     place: '예술관 앞',
     item: 'USB-C to HDMI 젠더',
     amount: '10,000원',
+    short: '젠더',
+    dueLeft: '1시간 25분',
+  },
+  /** u3: 채팅 목록 '화학과 23'(실험복 대여)에서 여는 예시. 기존 대여 채팅 · 정산 화면을 그대로 씀 */
+  {
+    id: 'u3',
+    author: '화학과 23',
+    timeLeft: '마감',
+    title: ['내일 오전 실험 수업에 입을', '실험복 빌려주실 분!'],
+    chatTitle: '화학과 실험복 L사이즈',
+    meta: '12월 7일 (월) 오후 12:40 · 조회 18',
+    description: ['실험복을 집에 두고 왔어요 ㅠㅠ', '내일 오전 실험 끝나면 바로 과학관 앞에서', '돌려드릴게요!'],
+    time: '오늘 오후 1:00 ~ 내일 오전 11:00',
+    from: '오늘 오후 1:00',
+    until: '내일 오전 11:00',
+    place: '과학관 앞',
+    item: '화학과 실험복 L사이즈',
+    amount: '3,000원',
+    short: '실험복',
+    dueLeft: '20시간 55분',
   },
 ];
 
@@ -193,6 +218,12 @@ export function UrgentDetailScreen() {
   );
 }
 
+/** '오늘 오후 2:00' → '2시', '오늘 오후 2:30' → '2:30' */
+function meetAt(from: string) {
+  const t = from.replace('오늘 오후 ', '');
+  return t.endsWith(':00') ? `${t.slice(0, -3)}시` : t;
+}
+
 type Line = { id: number; side: 'sent' | 'received'; text: string; time: string; read?: boolean };
 
 /** 대여 채팅 (2567:3624): 빌려준 사람 쪽. 반납 확인하기 → 정산 완료 */
@@ -205,7 +236,7 @@ export function RentalChatScreen() {
   const depositAmount = won(DEPOSITS[deposit].amount);
   const [lines, setLines] = useState<Line[]>([
     { id: 1, side: 'received', text: `빌려주신다니 정말 감사해요!! ${d.place}으로 갈게요`, time: '오후 1:52' },
-    { id: 2, side: 'sent', text: '네 2시에 충전기 들고 갈게요!', time: '오후 1:53', read: true },
+    { id: 2, side: 'sent', text: `네 ${meetAt(d.from)}에 ${d.short} 들고 갈게요!`, time: '오후 1:53', read: true },
     { id: 3, side: 'received', text: `🙏 ${d.until.replace('오늘 오후 ', '')} 전에 꼭 돌려드릴게요`, time: '오후 2:04' },
   ]);
   const [toast, setToast] = useState<string | null>(null);
@@ -226,7 +257,7 @@ export function RentalChatScreen() {
           </div>
           {returned ? null : (
             <AppointmentBanner
-              text={`반납까지 3시간 55분 남았어요 · ${d.until.replace('오늘 ', '')}`}
+              text={`반납까지 ${d.dueLeft} 남았어요 · ${d.until.replace('오늘 ', '')}`}
               onClick={() => document.getElementById('rental-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
             />
           )}

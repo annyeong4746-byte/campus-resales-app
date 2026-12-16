@@ -48,7 +48,7 @@ export type ChatItem = {
 export const chats: ChatItem[] = [
   { id: 'c1', name: '공과대생', time: '오후 3:24', last: '확정 눌렀어요! 내일 3시에 공학관 로비에서 봬요', unread: 0, thumb: calculator, thumbAlt: '공학용 계산기', kind: '구매', to: '/chat/room/confirmed' },
   { id: 'c2', name: '경영대생', time: '오후 2:58', last: '아이패드 에어 아직 판매 중인가요?', unread: 2, thumb: ipad, thumbAlt: '아이패드', kind: '판매', to: '/chat/room' },
-  { id: 'c3', name: '화학과 23', time: '어제', last: '실험복 내일 오전에 반납할게요!', unread: 1, thumb: labcoat, thumbAlt: '실험복', kind: '대여', to: '/chat/rental' },
+  { id: 'c3', name: '화학과 23', time: '어제', last: '실험복 내일 오전에 반납할게요!', unread: 1, thumb: labcoat, thumbAlt: '실험복', kind: '대여', to: '/urgent/u3/chat' },
   { id: 'c4', name: '미술대생', time: '12월 6일', last: '가격 조금만 조정 가능할까요?', unread: 0, thumb: airpods, thumbAlt: '에어팟', kind: '판매', to: '/chat/room' },
   { id: 'c5', name: '간호대생', time: '12월 3일', last: '후기 남겨주셔서 감사해요 :)', unread: 0, thumb: calculus, thumbAlt: '미적분학 책', kind: '구매', to: '/chat/room/done' },
 ];
