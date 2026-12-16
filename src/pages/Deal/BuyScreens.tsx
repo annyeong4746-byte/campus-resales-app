@@ -102,7 +102,7 @@ export function BuyScreen() {
               {item.price}
             </InfoRow>
             <InfoRow label="거래 방식" tone="secondary">
-              직거래 · {deal.place}
+              캠퍼스 직거래 · {deal.place}
             </InfoRow>
             <InfoRow label="수수료" tone="secondary">
               0원
