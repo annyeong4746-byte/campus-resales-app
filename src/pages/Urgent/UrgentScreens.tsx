@@ -7,12 +7,14 @@ import heartFill from '../../assets/icons/heart-fill-22.svg';
 import more24 from '../../assets/icons/more-24.svg';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
-import { AppointmentBanner, AppointmentCard, ChatBubble, DateDivider, MessageInput } from '../../components/Chat/Chat';
+import { AppointmentBanner, AppointmentCard, ChatBubble, DateDivider, DepositBanner, MessageInput } from '../../components/Chat/Chat';
+import { DepositChipGroup } from '../../components/Chip/Chip';
 import { HeaderAction, SubHeader } from '../../components/Header/SubHeader';
 import { Divider, InfoList, InfoRow, ProductRow, StatusTag, SuccessMark, SummaryCard } from '../../components/Info/Info';
 import { MetaTimeLeft } from '../../components/Meta/Meta';
 import { BottomSheet, Toast } from '../../components/Overlay/Overlay';
 import { TagUrgent } from '../../components/Tag/Tag';
+import { DEPOSITS, useFlow, won } from '../../data/flows';
 import { FooterBar, Screen } from '../../layout/Screen';
 import chat from '../Deal/Chat.module.css';
 import { HOME_PATH } from '../Home/HomeScreen';
@@ -81,6 +83,7 @@ export function UrgentDetailScreen() {
   const sheet = params.get('sheet') === 'lend';
   const [liked, setLiked] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const { deposit, setDeposit } = useFlow();
   const openChat = () => navigate(`/urgent/${d.id}/chat`);
 
   return (
@@ -111,6 +114,20 @@ export function UrgentDetailScreen() {
                   <InfoRow label="만날 장소" tone="secondary">
                     <span className={chat.leftValue}>{d.place}</span>
                   </InfoRow>
+                </InfoList>
+                <div className={styles.deposit}>
+                  <div className={styles.depositHead}>
+                    <p className="Body-Medium-Default">새로 사면 얼마짜리 물건인가요?</p>
+                    <p className={`${styles.secondary} Caption-Regular-Default`}>보증금은 반납이 확인되면 학우에게 돌려줘요</p>
+                  </div>
+                  <DepositChipGroup
+                    items={DEPOSITS.map((x) => ({ range: x.range, amount: won(x.amount) }))}
+                    selected={deposit}
+                    onSelect={setDeposit}
+                    label="물건 값 구간 (보증금)"
+                  />
+                </div>
+                <InfoList>
                   <InfoRow label="반납 후 받을 금액" total>
                     {d.amount}
                   </InfoRow>
@@ -184,6 +201,8 @@ export function RentalChatScreen() {
   const d = useUrgent();
   const [params] = useSearchParams();
   const returned = params.get('returned') === '1';
+  const { deposit } = useFlow();
+  const depositAmount = won(DEPOSITS[deposit].amount);
   const [lines, setLines] = useState<Line[]>([
     { id: 1, side: 'received', text: `빌려주신다니 정말 감사해요!! ${d.place}으로 갈게요`, time: '오후 1:52' },
     { id: 2, side: 'sent', text: '네 2시에 충전기 들고 갈게요!', time: '오후 1:53', read: true },
@@ -211,6 +230,7 @@ export function RentalChatScreen() {
               onClick={() => document.getElementById('rental-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
             />
           )}
+          {returned ? null : <DepositBanner status={`보증금 ${depositAmount} 보관 중`} />}
         </>
       }
       footer={<MessageInput onSend={(text) => setLines((l) => [...l, { id: nextId.current++, side: 'sent', text, time: '오후 2:10' }])} onAttach={() => setToast('사진 보내기는 준비 중이에요')} />}
@@ -253,6 +273,7 @@ export function RentalChatScreen() {
 export function ReturnDoneScreen() {
   const navigate = useNavigate();
   const d = useUrgent();
+  const { deposit } = useFlow();
   return (
     <Screen
       tone="gray"
@@ -284,6 +305,7 @@ export function ReturnDoneScreen() {
             <InfoRow label="빌린 사람" tone="secondary">{d.author}</InfoRow>
             <InfoRow label="대여 시간" tone="secondary">{d.time.replace('오늘 ', '').replace('6:00', '5:40')}</InfoRow>
             <InfoRow label="받는 방법" tone="secondary">토스페이</InfoRow>
+            <InfoRow label="보증금" tone="secondary">{won(DEPOSITS[deposit].amount)} 학우에게 반환 완료</InfoRow>
           </InfoList>
           <div className={styles.received}>
             <InfoList>

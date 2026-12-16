@@ -16,7 +16,7 @@ import { HeaderAction, SubHeader } from '../../components/Header/SubHeader';
 import { InfoList, InfoRow } from '../../components/Info/Info';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { bargains, findProduct } from '../../data/home';
-import { CONDITIONS, METHODS, useFlow, won } from '../../data/flows';
+import { CONDITIONS, DEAL_METHOD_LABEL, useFlow, won } from '../../data/flows';
 import { FooterBar, Screen } from '../../layout/Screen';
 import styles from './Deal.module.css';
 
@@ -42,7 +42,7 @@ const CALCULATOR: Detail = {
   price: '12,000원',
   original: '정가 33,300원',
   condition: '사용감 적음',
-  method: '직거래 · 택배 가능',
+  method: DEAL_METHOD_LABEL,
   place: '공학관 1층 로비 · 학생회관 앞',
   description: [
     '전기전자공학과 1학년 공학수학 수업 때 한 학기 사용했어요.',
@@ -180,7 +180,7 @@ function resolveDetail(id: string | undefined, sell: ReturnType<typeof useFlow>[
       price: won(price),
       original: original ? `정가 ${won(original)}` : undefined,
       condition: CONDITIONS[sell.condition],
-      method: METHODS[sell.method],
+      method: DEAL_METHOD_LABEL,
       description: [sell.description],
     };
   }

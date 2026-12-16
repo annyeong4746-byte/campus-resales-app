@@ -234,3 +234,14 @@ export function MessageInput({ onSend, onAttach }: { onSend: (text: string) => v
     </form>
   );
 }
+
+/** Banner/Deposit (3421:5834): 약속 배너 아래 보증금 보관 띠. Status 글자 + 설명 */
+export function DepositBanner({ status, note = '반납하면 학우에게 돌려줘요' }: { status: string; note?: string }) {
+  return (
+    <p className={styles.depositBanner}>
+      <span className={styles.depositDot} aria-hidden="true" />
+      <span className="Label-Strong-Small">{status}</span>
+      <span className={`${styles.depositNote} Body-Medium-Small`}>· {note}</span>
+    </p>
+  );
+}

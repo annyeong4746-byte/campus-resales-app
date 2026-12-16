@@ -227,6 +227,20 @@ Button의 확정 사항:
 - 모든 Type이 1px 안쪽 테두리를 갖습니다. Main Action은 테두리를 배경과 같은 토큰으로 칠해 보이지 않게 합니다. 그래서 Type이 달라도 크기가 같습니다.
 - 아이콘 슬롯은 12×12이고, 기본 아이콘은 `Icon/Chevron Right`입니다.
 
+2026-12-15에 새로 생긴 컴포넌트 · 보증금(계약 파일은 아직 없음, 자세한 내용은 [`contracts/index.md`](contracts/index.md)):
+- 급구 대여 보증금: 빌려주는 사람이 대여 요청을 수락할 때 물건 값 구간을 고르면 보증금이 정해집니다. 앱이 보관했다가 반납이 확인되면 빌린 학우에게 돌려줍니다. 빌리는 사람은 고르지 않고, '없음' 선택지는 없습니다.
+- 구간과 보증금: 3만 원 미만 5,000원 · 3~10만 원 10,000원(기본 선택) · 10만 원 이상 30,000원.
+- `Chip/Deposit`: `State=Default`(`surface-neutral-primary` + `border-neutral-primary` 1px), `State=Selected`(`surface-neutral-inverse` 면 · `border-neutral-inverse` + `foreground-inverse-primary` 글자). 선택은 네이비, 라임 금지. 텍스트 속성 `Range`(Label/Strong/Default), `Amount`('보증금' Body/Medium/Small `foreground-neutral-secondary` + 금액 Label/Strong/Small). 안쪽 위아래 16 · 좌우 12, 줄 사이 6, 모서리 10. 빌려주기 확인 시트에서 가로 3칸(폭 균등, 사이 8), 위에 제목 '새로 사면 얼마짜리 물건인가요?'(14 Medium, `foreground-neutral-primary`)와 '보증금은 반납이 확인되면 학우에게 돌려줘요'(12, `foreground-neutral-secondary`).
+- `Banner/Deposit`: 대여 채팅의 `Banner/Appointment` 바로 아래 전체 폭 띠. `surface-brand-subtle` 바탕, 왼쪽 6px 점 `foreground-brand-strong`, 텍스트 속성 `Status`('보증금 10,000원 보관 중', Label/Strong/Small `foreground-neutral-primary`) + '· 반납하면 학우에게 돌려줘요'(Body/Medium/Small `foreground-neutral-secondary`). 위아래 8 · 좌우 16.
+- 정산 완료 요약 카드 마지막에 `InfoRow` 한 줄 '보증금 · 10,000원 학우에게 반환 완료'(새 컴포넌트 아님).
+
+2026-12-17에 정한 거래 · 결제 문구 (새 컴포넌트 없음):
+- 거래 방식(만나는 것)은 '캠퍼스 직거래' 하나입니다. 택배는 없습니다.
+- 결제 방식(돈)은 '만나서 결제' · '앱으로 미리 결제'입니다. '직거래'를 결제 방식 이름으로 쓰지 않습니다('직거래 약속'처럼 만나는 것을 뜻할 때는 그대로).
+- 판매 가격 화면의 칩 묶음 제목은 '결제 방식', 기본 선택은 '앱으로 미리 결제'입니다.
+- 상품 상세 · 판매 등록 완료의 표시는 '캠퍼스 직거래 · 미리 결제 가능'입니다.
+- 미리 결제하면 앱이 돈을 보관하고, 만나서 구매 확정을 눌러야 판매자에게 전달됩니다.
+
 2026-12-09에 바뀌거나 새로 생긴 컴포넌트(계약 파일은 아직 없음, 자세한 내용은 [`contracts/index.md`](contracts/index.md)):
 - `NavBar`: 속성이 `Style`(Dot, Bubble) × `Selected`(홈, 구해요, 판매하기, 채팅, 마이)입니다. Bubble은 라임 `Indicator` 레이어 하나가 선택 탭 아래로 움직입니다.
 - `NavItem`: `State=Active`(기본)와 `State=Selected`(진한 아이콘·글자, 바탕 없음)가 있습니다.

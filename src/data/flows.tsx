@@ -9,7 +9,17 @@ import calculus from '../assets/images/product-calculus.jpg';
 
 export const SELL_CATEGORIES = ['전공 · 도서', '디지털 · IT', '자취 · 생활', '가구 · 가전', '티켓 · 쿠폰'] as const;
 export const CONDITIONS = ['새것 같아요', '깨끗해요', '사용감 있어요'] as const;
-export const METHODS = ['직거래', '안전결제'] as const;
+/** 결제 방식 (돈을 언제 내나). 만나는 방식은 '캠퍼스 직거래' 하나라서 고르지 않음 (2026-12-17) */
+export const METHODS = ['만나서 결제', '앱으로 미리 결제'] as const;
+/** 상세 · 등록 완료에 보이는 거래 · 결제 방식 문구 */
+export const DEAL_METHOD_LABEL = '캠퍼스 직거래 · 미리 결제 가능';
+/** 급구 대여 보증금 (2026-12-15): 빌려주는 사람이 새로 사면 얼마인지 골라 정함. 기본 3~10만 원 */
+export const DEPOSITS = [
+  { range: '3만 원 미만', amount: 5000 },
+  { range: '3~10만 원', amount: 10000 },
+  { range: '10만 원 이상', amount: 30000 },
+] as const;
+export const DEFAULT_DEPOSIT = 1;
 
 export type SellDraft = {
   photos: { src: string; alt: string }[];
@@ -30,7 +40,7 @@ const initialSell: SellDraft = {
   description: '1학년 미적분 수업에서 한 학기 썼어요. 필기 거의 없고 솔루션도 함께 드려요.',
   price: '6000',
   original: '38000',
-  method: 0,
+  method: 1,
 };
 
 /** 대여소 신청: 물건 · 시작일 · 끝날 (최대 7일) */
@@ -48,6 +58,9 @@ type FlowState = {
   /** 거래 진행 상태: 약속을 잡았는지 · 결제했는지 */
   deal: { scheduled: boolean; paid: boolean; confirmed: boolean; reviewed: boolean; date: string; time: string; place: string; payMethod: string };
   setDeal: (patch: Partial<FlowState['deal']>) => void;
+  /** 급구 빌려주기에서 고른 보증금 (DEPOSITS 순번) */
+  deposit: number;
+  setDeposit: (i: number) => void;
 };
 
 const FlowContext = createContext<FlowState | null>(null);
@@ -57,6 +70,8 @@ export function FlowProvider({ children }: { children: ReactNode }) {
   const [rental, setRentalState] = useState<RentalDraft>({ itemId: 'labcoat', start: { y: 2026, m: 12, d: 9 }, end: { y: 2026, m: 12, d: 11 } });
   const [verify, setVerifyState] = useState<VerifyDraft>({ school: '한국대학교', email: 'gildong', verified: false });
   const [deal, setDealState] = useState({ scheduled: false, paid: false, confirmed: false, reviewed: false, date: '12월 9일 (수)', time: '오후 3:00', place: '공학관 1층 로비', payMethod: '토스페이' });
+
+  const [deposit, setDeposit] = useState(DEFAULT_DEPOSIT);
 
   const value = useMemo<FlowState>(
     () => ({
@@ -69,8 +84,10 @@ export function FlowProvider({ children }: { children: ReactNode }) {
       setVerify: (patch) => setVerifyState((s) => ({ ...s, ...patch })),
       deal,
       setDeal: (patch) => setDealState((s) => ({ ...s, ...patch })),
+      deposit,
+      setDeposit,
     }),
-    [sell, rental, verify, deal],
+    [sell, rental, verify, deal, deposit],
   );
   return <FlowContext.Provider value={value}>{children}</FlowContext.Provider>;
 }

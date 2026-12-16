@@ -118,3 +118,16 @@
   gap: var(--spacing-scale-6);
   padding-top: var(--spacing-scale-12);
 }
+
+/* 빌려주기 시트 · 보증금 선택 (2567:3342): 제목 묶음과 칩 사이 12 */
+.deposit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-12);
+  color: var(--foreground-neutral-primary);
+}
+.depositHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-2);
+}

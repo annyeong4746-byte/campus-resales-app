@@ -3,7 +3,7 @@
 > 이 문서는 목차입니다. 값이나 속성은 여기 적지 않고, 각 항목의 링크에서 확인합니다.
 >
 > - 디자인 원본: Figma [`중고거래 앱` 페이지](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=2063-2267)
-> - 마지막 확인: 2026-12-09
+> - 마지막 확인: 2026-12-17
 
 ---
 
@@ -76,6 +76,8 @@ Figma `Components / Home` 섹션에 있고, 계약 파일은 아직 만들지 �
 | Menu/Place | 거래 장소 메뉴: 선택 안 함 · 장소 3곳(선택 ✓) · 직접 입력 | [2555:3268](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=2555-3268) |
 | Upload/Photo | 점선 사진 추가 칸(예: 2/10) | [2564:3299](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=2564-3299) |
 | Progress/Step | 3단계 진행 막대. `Step=1`, `2`, `3` | [2564:3315](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=2564-3315) |
+| Chip/Deposit | 급구 빌려주기 시트의 보증금 칩(물건 값 구간 + 보증금). `State`(Default, Selected=네이비), 텍스트 `Range` · `Amount` | [3421:5833](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=3421-5833) |
+| Banner/Deposit | 대여 채팅 약속 배너 아래 '보증금 ○원 보관 중' 연두 띠. 텍스트 `Status` | [3421:5834](https://www.figma.com/design/Cey1gMsEttmVymiCJlpdeU?node-id=3421-5834) |
 
 ### 아이콘·이미지
 
@@ -106,3 +108,12 @@ Figma `Components / Home` 섹션에 있고, 계약 파일은 아직 만들지 �
 - **새 토큰 (2차)**: `radius-scale-16`(완료 화면 카드), `surface-danger-subtle`(Atomic `Red100` #ffefed), `foreground-neutral-muted`(Atomic `Neutral300` #bbbbbb).
 - **원본 수정 (2차)**: ListItem Profile에 '프로필 보기' 액션, Card/Appointment Confirmed 뱃지·버튼 위계, Input/Search Message 전송 아이콘 색.
 - **화면 (2차)**: 완료 화면 3개 틀 통일(카드·세로 가운데 정렬·버튼 순서), 하단바 위치 통일(x 21, y 786), 홈 펼침 화면과 전환, 구해요 행 버튼(급구=네이비 채움, 나머지=네이비 테두리, 폭 80), 상품 목록 공용의 칩 → 카테고리 탭 + 정렬 ⌄, 급구 상세 '필요한 시간' → '대여 시간'.
+
+### 2026-12-15
+- **새 컴포넌트**: Chip/Deposit(보증금 칩, 3421:5833), Banner/Deposit(보증금 보관 띠, 3421:5834).
+- **화면 (보증금 3곳)**: 급구 빌려주기 확인 시트(2567:3342)에 보증금 선택, 대여 채팅(2567:3624)에 보증금 보관 띠, 반납 · 정산 완료(2570:1164) 요약 카드에 '보증금' InfoRow 한 줄.
+
+### 2026-12-17
+- **원본 화면 반영**: 보증금을 원본 화면에 반영. 이전 원본은 Figma `백업 · 보증금 반영 전` 페이지에 보관.
+- **결제 문구**: 판매 가격 칩 제목 '거래 방식' → '결제 방식', 칩 '직거래' · '안전결제' → '만나서 결제' · '앱으로 미리 결제'(기본 선택 '앱으로 미리 결제'). 상품 상세 · 등록 완료 표시는 '캠퍼스 직거래 · 미리 결제 가능'.
+- **택배 표기 삭제**: 거래 방식은 '캠퍼스 직거래' 하나.

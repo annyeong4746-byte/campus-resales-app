@@ -308,3 +308,28 @@
 .nowrap {
   white-space: nowrap;
 }
+
+/* Banner/Deposit (3421:5834): 연두 띠, 위아래 8 · 좌우 16, 점 6 */
+.depositBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-6);
+  width: 100%;
+  padding: var(--spacing-scale-8) var(--spacing-scale-16);
+  background: var(--surface-brand-subtle);
+  color: var(--foreground-neutral-primary);
+}
+.depositDot {
+  flex-shrink: 0;
+  width: var(--size-dot-6);
+  height: var(--size-dot-6);
+  border-radius: var(--radius-scale-full);
+  background: var(--foreground-brand-strong);
+}
+.depositNote {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground-neutral-secondary);
+}

@@ -45,3 +45,48 @@
   flex-wrap: wrap;
   gap: var(--spacing-scale-6);
 }
+
+/* Chip/Deposit (3421:5833): 위아래 16 · 좌우 12, 줄 사이 6, 모서리 10, 1px 테두리 */
+.depositGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  gap: var(--spacing-scale-8);
+}
+.deposit {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-scale-6);
+  padding: calc(var(--spacing-scale-16) - var(--size-border)) calc(var(--spacing-scale-12) - var(--size-border));
+  border: var(--size-border) solid var(--border-neutral-primary);
+  border-radius: var(--radius-scale-10);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.deposit:active {
+  background: var(--surface-neutral-pressed);
+}
+.depositAmount {
+  display: flex;
+  gap: var(--spacing-scale-4);
+}
+.depositLabel {
+  color: var(--foreground-neutral-secondary);
+}
+.depositSelected,
+.depositSelected:active {
+  background: var(--surface-neutral-inverse);
+  border-color: var(--border-neutral-inverse);
+  color: var(--foreground-inverse-primary);
+}
+.depositSelected .depositLabel {
+  color: var(--foreground-inverse-primary);
+}

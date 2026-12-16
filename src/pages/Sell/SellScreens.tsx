@@ -6,7 +6,7 @@ import { PhotoUploader, SelectField, TextArea, TextField } from '../../component
 import { Field } from '../../components/Form/Form';
 import { SubHeader } from '../../components/Header/SubHeader';
 import { Divider, InfoList, InfoRow, Notice, ProductRow, StatusTag, SuccessMark, SummaryCard } from '../../components/Info/Info';
-import { CONDITIONS, METHODS, SELL_CATEGORIES, digits, useFlow, won } from '../../data/flows';
+import { CONDITIONS, DEAL_METHOD_LABEL, METHODS, SELL_CATEGORIES, digits, useFlow, won } from '../../data/flows';
 import { FooterBar, Screen } from '../../layout/Screen';
 import styles from './Sell.module.css';
 
@@ -91,8 +91,8 @@ export function SellPriceScreen() {
           </p>
         </div>
         <Notice icon>비슷한 전공책은 보통 5,000 ~ 9,000원에 거래돼요.</Notice>
-        <Field label="거래 방식">
-          <ChipGroup items={METHODS} selected={sell.method} onSelect={(i) => setSell({ method: i })} label="거래 방식" className={styles.chips} />
+        <Field label="결제 방식">
+          <ChipGroup items={METHODS} selected={sell.method} onSelect={(i) => setSell({ method: i })} label="결제 방식" className={styles.chips} />
         </Field>
       </div>
     </Screen>
@@ -140,7 +140,7 @@ export function SellDoneScreen() {
           <InfoList>
             <InfoRow label="카테고리">{sell.category}</InfoRow>
             <InfoRow label="물건 상태">{CONDITIONS[sell.condition]}</InfoRow>
-            <InfoRow label="거래 방식">{METHODS[sell.method]}</InfoRow>
+            <InfoRow label="거래 방식">{DEAL_METHOD_LABEL}</InfoRow>
             {saved ? (
               <InfoRow label="새것 대비">
                 <strong className={styles.saved}>{percent}% 절약</strong> ({won(saved)})

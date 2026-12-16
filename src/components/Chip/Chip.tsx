@@ -41,3 +41,30 @@ export function ChipGroup({ items, selected, onSelect, label, className }: Group
     </fieldset>
   );
 }
+
+type DepositItem = { range: string; amount: string };
+
+/** Chip/Deposit (3421:5833): 급구 빌려주기 보증금 칩. 위 Range, 아래 '보증금' + Amount. Default · Selected(네이비) */
+export function DepositChip({ range, amount, selected, onClick }: DepositItem & { selected: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className={`${styles.deposit} ${selected ? styles.depositSelected : ''}`} aria-pressed={selected} onClick={onClick}>
+      <span className="Label-Strong-Default">{range}</span>
+      <span className={styles.depositAmount}>
+        <span className={`${styles.depositLabel} Body-Medium-Small`}>보증금</span>
+        <span className="Label-Strong-Small">{amount}</span>
+      </span>
+    </button>
+  );
+}
+
+/** 보증금 칩 3칸 (폭 균등, 사이 8) */
+export function DepositChipGroup({ items, selected, onSelect, label }: { items: readonly DepositItem[]; selected: number; onSelect: (i: number) => void; label: string }) {
+  return (
+    <fieldset className={styles.depositGroup}>
+      <legend className="visually-hidden">{label}</legend>
+      {items.map((item, i) => (
+        <DepositChip key={item.range} range={item.range} amount={item.amount} selected={i === selected} onClick={() => onSelect(i)} />
+      ))}
+    </fieldset>
+  );
+}
