@@ -40,8 +40,8 @@
   align-items: center;
   justify-content: space-between;
   height: var(--size-status-bar);
-  /* Figma: 시간 왼쪽 24, 아이콘 오른쪽 16 */
-  padding: 0 var(--spacing-scale-16) 0 calc(var(--spacing-scale-20) + var(--spacing-scale-4));
+  /* Figma StatusBar(3637:6085): 시간 칸·아이콘 칸 모두 폭 108, 양옆 16 */
+  padding: 0 var(--spacing-scale-16);
 }
 .statusOnImage {
   color: var(--foreground-inverse-primary);
@@ -51,6 +51,8 @@
   background: var(--surface-neutral-primary);
 }
 .time {
+  width: var(--x-status-time-width);
+  text-align: center;
   font-family: -apple-system, 'SF Pro', system-ui, sans-serif;
   font-size: var(--x-os-time-font);
   line-height: var(--x-os-time-line);

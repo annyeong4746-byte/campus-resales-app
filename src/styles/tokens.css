@@ -90,8 +90,9 @@
   --x-glass-card-surface: rgba(239, 239, 239, 0.1);   /* A4 바로가기 카드 유리 바탕 */
   --x-glass-card-divider: rgba(223, 223, 223, 0.18);  /* A4 바로가기 카드 구분선 */
   --x-nav-request-icon: 26px;             /* Icon/Request 26×20 */
-  --x-status-levels-width: 85.329px;      /* OS 상태바 아이콘 (규칙 제외) */
-  --x-status-levels-height: 13px;
+  --x-status-levels-width: 108px;         /* OS 상태바 아이콘 칸 (규칙 제외, Figma StatusBar 3637:6085) */
+  --x-status-levels-height: 22px;
+  --x-status-time-width: 108px;           /* OS 상태바 시간 칸, 글자는 칸 가운데 */
   --x-os-home-indicator-width: 134px;
   --x-os-home-indicator-height: 6px;
   --x-os-time-font: 17px;
