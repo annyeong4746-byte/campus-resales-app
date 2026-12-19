@@ -8,7 +8,6 @@ import { SubHeader } from '../../components/Header/SubHeader';
 import { SuccessMark } from '../../components/Info/Info';
 import { Toast } from '../../components/Overlay/Overlay';
 import { useFlow } from '../../data/flows';
-import { rememberVerified, startedAtVerify } from '../../data/verifyStart';
 import { FooterBar, Screen } from '../../layout/Screen';
 import styles from './Verify.module.css';
 
@@ -60,7 +59,7 @@ export function VerifySchoolScreen() {
 
   return (
     <Screen
-      header={<SubHeader title="학교 인증" noBack={startedAtVerify} />}
+      header={<SubHeader title="학교 인증" />}
       footer={
         <FooterBar>
           <Button variant="alternative" size="large" label="다음" showIcon={false} disabled={!picked} onClick={() => navigate('/verify/mail')} />
@@ -122,7 +121,6 @@ export function VerifyMailScreen() {
     if (left <= 0) return setError('시간이 지났어요. 인증번호를 다시 받아 주세요.');
     if (code.length !== CODE_LENGTH) return setError('인증번호가 맞지 않아요. 다시 확인해 주세요.');
     setVerify({ verified: true });
-    rememberVerified();
     navigate('/verify/done', { replace: true });
   };
 
