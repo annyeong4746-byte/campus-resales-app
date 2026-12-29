@@ -106,3 +106,7 @@
     width: calc((100% - 2 * var(--spacing-scale-6) - 4 * var(--spacing-scale-6)) / 5);
   }
 }
+/* 구해요 아이콘: Figma처럼 20px 칸을 가운데 두고, 오른쪽 반짝임(6px)만 칸 밖으로 (2026-12-29) */
+.requestIcon {
+  margin-right: calc(var(--size-icon-20) - var(--x-nav-request-icon));
+}

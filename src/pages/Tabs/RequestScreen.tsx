@@ -85,9 +85,7 @@ function RequestRow({ item }: { item: RequestItem }) {
           showIcon={false}
           aria-label={`${item.title} ${action}`}
           className={[styles.rowButton, item.urgent ? '' : styles.rowButtonOutlined].filter(Boolean).join(' ')}
-          onClick={() => {
-            navigate(item.type === '빌려요' ? `/urgent/${item.id}?sheet=lend` : `/urgent/${item.id}`);
-          }}
+          onClick={() => navigate(`/urgent/${item.id}`)}
         />
       </div>
     </li>

@@ -129,6 +129,7 @@ export function AppointmentCard({
   rows,
   dueText = '약속 시간이 지났어요. 물건을 받으셨나요?',
   actionLabel = '구매 확정하기',
+  locked,
 }: {
   state: 'waiting' | 'confirmed' | 'review' | 'due';
   appointment: Appointment;
@@ -142,6 +143,8 @@ export function AppointmentCard({
   rows?: [string, string][];
   dueText?: string;
   actionLabel?: string;
+  /** 대여 진행 중: 버튼 대신 회색 안내 띠 (예: '대여 진행 중 · 오후 6:00 반납 예정') */
+  locked?: string;
 }) {
   if (state === 'waiting') {
     return (
@@ -157,11 +160,15 @@ export function AppointmentCard({
       <div className={styles.apptCard}>
         <ApptTitle title={title} />
         <Rows a={appointment} custom={rows} />
-        <p className={`${styles.waiting} ${styles.nowrap} Label-Strong-Default`}>{dueText}</p>
+        <p className={`${styles.waiting} ${locked ? '' : styles.nowrap} Label-Strong-Default`}>{dueText}</p>
         <div className={styles.apptActions}>
-          <button type="button" className={`${styles.pill} ${styles.pillBrand} Label-Strong-Small`} onClick={onAction}>
-            {actionLabel}
-          </button>
+          {locked ? (
+            <p className={`${styles.pill} ${styles.pillLocked} Label-Strong-Small`}>{locked}</p>
+          ) : (
+            <button type="button" className={`${styles.pill} ${styles.pillBrand} Label-Strong-Small`} onClick={onAction}>
+              {actionLabel}
+            </button>
+          )}
         </div>
       </div>
     );

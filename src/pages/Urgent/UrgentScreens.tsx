@@ -23,6 +23,8 @@ import styles from './Urgent.module.css';
 type UrgentDetail = {
   id: string;
   author: string;
+  /** 급구면 '지금 급구' 태그 + 머리글 '급구 요청', 아니면 머리글 '구해요' */
+  urgent: boolean;
   timeLeft: string;
   title: string[];
   chatTitle: string;
@@ -44,6 +46,7 @@ const DETAILS: UrgentDetail[] = [
   {
     id: 'u1',
     author: '체육대생',
+    urgent: true,
     timeLeft: '30분 남음',
     title: ['C타입 충전기 오늘 하루만', '빌려주실 분! 급해요ㅠㅠ'],
     chatTitle: 'C타입 충전기 빌려주실 분!',
@@ -61,6 +64,7 @@ const DETAILS: UrgentDetail[] = [
   {
     id: 'u2',
     author: '미술대생',
+    urgent: true,
     timeLeft: '15분 남음',
     title: ['3시 발표인데 맥북 HDMI', '젠더 급하게 빌려주실 분!'],
     chatTitle: 'HDMI 젠더 빌려주실 분!',
@@ -79,6 +83,7 @@ const DETAILS: UrgentDetail[] = [
   {
     id: 'u3',
     author: '화학과 23',
+    urgent: true,
     timeLeft: '마감',
     title: ['내일 오전 실험 수업에 입을', '실험복 빌려주실 분!'],
     chatTitle: '화학과 실험복 L사이즈',
@@ -93,6 +98,87 @@ const DETAILS: UrgentDetail[] = [
     short: '실험복',
     dueLeft: '20시간 55분',
   },
+  /** u4 · u5: 구해요 목록의 급구 아닌 빌려요 글 */
+  {
+    id: 'u4',
+    author: '체육대생',
+    urgent: false,
+    timeLeft: '오늘 23:00까지',
+    title: ['C타입 충전기 내일 하루만', '빌려주세요'],
+    chatTitle: 'C타입 충전기 내일 하루만',
+    meta: '12월 8일 (화) 오후 1:00 · 조회 9',
+    description: ['내일 하루 종일 수업이라 충전기가 필요해요.', '수업 끝나고 바로 공학관 앞에서', '돌려드릴게요!'],
+    time: '내일 오전 9:00 ~ 오후 6:00',
+    from: '내일 오전 9:00',
+    until: '내일 오후 6:00',
+    place: '공학관 앞',
+    item: 'C타입 노트북 충전기',
+    amount: '5,000원',
+    short: '충전기',
+    dueLeft: '1일 4시간',
+  },
+  {
+    id: 'u5',
+    author: '간호대생',
+    urgent: false,
+    timeLeft: '12월 12일까지',
+    title: ['실습용 흰 가운 M사이즈', '이번 주만 빌려요'],
+    chatTitle: '실습용 흰 가운 M사이즈',
+    meta: '12월 8일 (화) 오전 11:50 · 조회 15',
+    description: ['새로 주문한 가운이 다음 주에 와요 ㅠㅠ', '이번 주 실습 동안만 빌려주시면', '깨끗하게 빨아서 간호관 앞에서 돌려드릴게요!'],
+    time: '12월 9일 (수) ~ 12월 11일 (금)',
+    from: '12월 9일 (수) 오전 9:00',
+    until: '12월 11일 (금) 오후 6:00',
+    place: '간호관 앞',
+    item: '실습용 흰 가운 (M)',
+    amount: '8,000원',
+    short: '가운',
+    dueLeft: '2일 20시간',
+  },
+];
+
+/** 구해요 '사요' 글. 빌려요 상세와 같은 화면에 글만 바꿔 씀 */
+type BuyDetail = Pick<UrgentDetail, 'id' | 'author' | 'urgent' | 'title' | 'meta' | 'description' | 'time' | 'place' | 'item' | 'amount'> & { timeLeft?: string };
+
+const BUY_DETAILS: BuyDetail[] = [
+  {
+    id: 's1',
+    author: '체육학과',
+    urgent: true,
+    timeLeft: '1시간 남음',
+    title: ['오늘 저녁 경기용', '축구화 270 사요'],
+    meta: '12월 8일 (화) 오후 1:20 · 조회 31',
+    description: ['오늘 저녁 경기인데 축구화 밑창이 떨어졌어요 ㅠㅠ', '270 사이즈면 브랜드는 상관없어요.', '운동장 앞에서 바로 거래해요!'],
+    time: '오늘 오후 3:00 ~ 6:00',
+    place: '운동장 앞',
+    item: '축구화 270',
+    amount: '25,000원',
+  },
+  {
+    id: 's2',
+    author: '경영대생',
+    urgent: false,
+    title: ['공학용 계산기', '카시오 FX-570 구해요'],
+    meta: '12월 8일 (화) 오후 12:30 · 조회 20',
+    description: ['다음 주 시험에 쓸 공학용 계산기를 찾아요.', 'FX-570 시리즈면 모델은 상관없어요!'],
+    time: '평일 오후 1:00 ~ 5:00',
+    place: '경영관 앞',
+    item: '카시오 FX-570 시리즈',
+    amount: '15,000원',
+  },
+  {
+    id: 's3',
+    author: '디자인과',
+    urgent: false,
+    timeLeft: '12월 15일까지',
+    title: ['토익 RC·LC 교재 세트', '사요 (필기 괜찮아요)'],
+    meta: '12월 7일 (월) 오후 8:10 · 조회 27',
+    description: ['1월 토익 시험을 준비하려고 해요.', '필기가 있어도 괜찮고, 최신 개정판이면 좋아요!'],
+    time: '평일 오후 6:00 이후',
+    place: '도서관 앞',
+    item: '토익 RC·LC 교재 세트',
+    amount: '12,000원',
+  },
 ];
 
 function useUrgent() {
@@ -100,27 +186,43 @@ function useUrgent() {
   return DETAILS.find((d) => d.id === id) ?? DETAILS[0];
 }
 
-/** 급구 요청 상세 (2565:3301) + 빌려주기 시트 (2567:3342, 주소 ?sheet=lend) */
+/** 급구 요청 상세 (2565:3301) + 빌려주기 시트 (2567:3342, 주소 ?sheet=lend). 사요 글(s*)은 같은 화면에 글만 바꿈 */
 export function UrgentDetailScreen() {
   const navigate = useNavigate();
-  const d = useUrgent();
+  const { id } = useParams();
+  const buy = BUY_DETAILS.find((b) => b.id === id);
+  const rent = useUrgent();
+  const d: BuyDetail = buy ?? rent;
   const [params, setParams] = useSearchParams();
-  const sheet = params.get('sheet') === 'lend';
+  const sheet = !buy && params.get('sheet') === 'lend';
   const [liked, setLiked] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { deposit, setDeposit } = useFlow();
   const openChat = () => navigate(`/urgent/${d.id}/chat`);
+  const labels = buy
+    ? { time: '거래 시간', item: '찾는 물건', amount: '희망 가격', amountNote: null }
+    : { time: '대여 시간', item: '필요한 물건', amount: '빌려주면 받을 금액', amountNote: '반납이 확인되면 바로 들어와요' };
 
   return (
     <Screen
-      header={<SubHeader title="급구 요청" backTo={HOME_PATH} />}
+      header={<SubHeader title={d.urgent ? '급구 요청' : '구해요'} backTo={HOME_PATH} />}
       footer={
         <FooterBar className={styles.purchaseBar}>
           <button type="button" className={styles.like} aria-pressed={liked} aria-label={liked ? '찜 취소' : '찜하기'} onClick={() => setLiked(!liked)}>
             <img src={liked ? heartFill : heart24} alt="" className={styles.likeIcon} />
           </button>
-          <Button variant="outlined" size="large" label="채팅하기" showIcon={false} onClick={openChat} />
-          <Button variant="alternative" size="large" label="빌려주기" showIcon={false} onClick={() => setParams({ sheet: 'lend' })} />
+          {buy ? (
+            /* 사요 글: 채팅하기 · 팔기 둘 다 준비 중 안내 (2026-12-29) */
+            <>
+              <Button variant="outlined" size="large" label="채팅하기" showIcon={false} onClick={() => setToast('채팅은 준비 중이에요')} />
+              <Button variant="alternative" size="large" label="팔기" showIcon={false} onClick={() => setToast('판매 제안은 준비 중이에요')} />
+            </>
+          ) : (
+            <>
+              <Button variant="outlined" size="large" label="채팅하기" showIcon={false} onClick={openChat} />
+              <Button variant="alternative" size="large" label="빌려주기" showIcon={false} onClick={() => setParams({ sheet: 'lend' })} />
+            </>
+          )}
         </FooterBar>
       }
       overlay={
@@ -169,10 +271,12 @@ export function UrgentDetailScreen() {
       }
     >
       <div className={styles.body}>
-        <div className={styles.metaRow}>
-          <TagUrgent />
-          <MetaTimeLeft label={d.timeLeft} />
-        </div>
+        {d.urgent || d.timeLeft ? (
+          <div className={styles.metaRow}>
+            {d.urgent ? <TagUrgent /> : null}
+            {d.timeLeft ? <MetaTimeLeft label={d.timeLeft} /> : null}
+          </div>
+        ) : null}
         <div className={styles.titleBlock}>
           <h2 className="Heading-Page-Default">
             {d.title.map((line) => (
@@ -202,14 +306,14 @@ export function UrgentDetailScreen() {
           ))}
         </p>
         <InfoList>
-          <InfoRow label="대여 시간" tone="secondary"><span className={chat.leftValue}>{d.time}</span></InfoRow>
+          <InfoRow label={labels.time} tone="secondary"><span className={chat.leftValue}>{d.time}</span></InfoRow>
           <InfoRow label="만날 장소" tone="secondary"><span className={chat.leftValue}>{d.place}</span></InfoRow>
-          <InfoRow label="필요한 물건" tone="secondary"><span className={chat.leftValue}>{d.item}</span></InfoRow>
+          <InfoRow label={labels.item} tone="secondary"><span className={chat.leftValue}>{d.item}</span></InfoRow>
         </InfoList>
         <div className={styles.amount}>
           <div className={styles.amountLabel}>
-            <p className={`${styles.secondary} Body-Medium-Default`}>빌려주면 받을 금액</p>
-            <p className={`${styles.tertiary} Caption-Regular-Default`}>반납이 확인되면 바로 들어와요</p>
+            <p className={`${styles.secondary} Body-Medium-Default`}>{labels.amount}</p>
+            {labels.amountNote ? <p className={`${styles.tertiary} Caption-Regular-Default`}>{labels.amountNote}</p> : null}
           </div>
           <p className="Price-Strong-XLarge">{d.amount}</p>
         </div>
@@ -225,6 +329,11 @@ function meetAt(from: string) {
 }
 
 type Line = { id: number; side: 'sent' | 'received'; text: string; time: string; read?: boolean };
+
+/** 대여 채팅에 들어온 뒤 '반납 시간'이 되기까지 (시연용으로 실제 시간 대신 2초) */
+export const RENTAL_DUE_DELAY_MS = 2000;
+/** 반납 시간이 된 대여 채팅. 나갔다 와도 반납 확인 상태로 남음 (새로고침하면 처음부터) */
+const dueRentals = new Set<string>();
 
 /** 대여 채팅 (2567:3624): 빌려준 사람 쪽. 반납 확인하기 → 정산 완료 */
 export function RentalChatScreen() {
@@ -242,10 +351,21 @@ export function RentalChatScreen() {
   const [toast, setToast] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(100);
+  const [due, setDue] = useState(() => returned || dueRentals.has(d.id));
+  const untilShort = d.until.replace('오늘 ', '');
+
+  useEffect(() => {
+    if (due) return;
+    const timer = setTimeout(() => {
+      dueRentals.add(d.id);
+      setDue(true);
+    }, RENTAL_DUE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [due, d.id]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: 'end' });
-  }, [lines.length]);
+  }, [lines.length, due]);
 
   return (
     <Screen
@@ -257,7 +377,7 @@ export function RentalChatScreen() {
           </div>
           {returned ? null : (
             <AppointmentBanner
-              text={`반납까지 ${d.dueLeft} 남았어요 · ${d.until.replace('오늘 ', '')}`}
+              text={due ? `반납 시간이에요 · ${untilShort}` : `반납까지 ${d.dueLeft} 남았어요 · ${untilShort}`}
               onClick={() => document.getElementById('rental-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
             />
           )}
@@ -284,8 +404,11 @@ export function RentalChatScreen() {
             ['반납 시간', d.until],
             ['장소', d.place],
           ]}
-          dueText={returned ? '반납이 확인됐어요. 금액이 들어왔어요' : '물건을 돌려받으면 반납 확인을 눌러 주세요'}
+          dueText={
+            returned ? '반납이 확인됐어요. 금액이 들어왔어요' : due ? '물건을 돌려받으면 반납 확인을 눌러 주세요' : '반납 시간에 맞춰 물건을 돌려받은 뒤 반납 처리를 진행해 주세요'
+          }
           actionLabel={returned ? '정산 내역 보기' : '반납 확인하기'}
+          locked={due ? undefined : `대여 진행 중 · ${untilShort} 반납 예정`}
           onAction={() => navigate(`/urgent/${d.id}/done`)}
         />
         <p className={`${chat.cardMeta} Caption-Regular-Small`}>오후 2:05 · 대여 시작</p>
@@ -295,6 +418,11 @@ export function RentalChatScreen() {
           {l.text}
         </ChatBubble>
       ))}
+      {due && !returned ? (
+        <p className={`${chat.systemRow} ${chat.cardMeta} Caption-Regular-Small`}>
+          반납 시간이 됐어요
+        </p>
+      ) : null}
       <div ref={endRef} />
     </Screen>
   );

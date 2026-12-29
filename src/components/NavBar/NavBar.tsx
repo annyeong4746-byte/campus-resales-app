@@ -89,7 +89,7 @@ export function NavBar({ selected, onSelect }: Props) {
                   src={isSelected ? item.fillIcon : item.icon}
                   width={item.iconWidth}
                   height="var(--size-icon-20)"
-                  className={isSelected ? styles.pop : undefined}
+                  className={[isSelected ? styles.pop : '', item.key === 'request' ? styles.requestIcon : ''].filter(Boolean).join(' ') || undefined}
                 />
               )}
             </span>

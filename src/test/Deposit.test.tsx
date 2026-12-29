@@ -32,10 +32,10 @@ describe('급구 보증금 (2026-12-15)', () => {
     await user.click(within(sheet).getAllByRole('button', { name: '빌려주기' }).at(-1)!);
     await waitFor(() => expect(window.location.hash).toBe('#/urgent/u1/chat'));
     expect(await screen.findByText('보증금 30,000원 보관 중')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '반납 확인하기' }));
+    await user.click(await screen.findByRole('button', { name: '반납 확인하기' }, { timeout: 7000 }));
     await waitFor(() => expect(window.location.hash).toBe('#/urgent/u1/done'));
     expect(await screen.findByText('30,000원 학우에게 반환 완료')).toBeInTheDocument();
-  });
+  }, 10000);
 });
 
 describe('결제 방식 문구 (2026-12-17)', () => {
@@ -56,10 +56,10 @@ describe('채팅 목록 → 대여 채팅 (화학과 23)', () => {
     await waitFor(() => expect(window.location.hash).toBe('#/urgent/u3/chat'));
     expect(await screen.findByText('화학과 실험복 L사이즈')).toBeInTheDocument();
     expect(screen.getByText('네 1시에 실험복 들고 갈게요!')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '반납 확인하기' }));
+    await user.click(await screen.findByRole('button', { name: '반납 확인하기' }, { timeout: 7000 }));
     await waitFor(() => expect(window.location.hash).toBe('#/urgent/u3/done'));
     expect(await screen.findByText('반납이 확인됐어요')).toBeInTheDocument();
-  });
+  }, 10000);
 
   it('채팅 목록의 모든 대화방 주소가 화면이 있는 주소다 (없으면 홈으로 튕김)', async () => {
     const list = renderAt('#/chat');
