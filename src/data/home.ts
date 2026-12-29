@@ -43,8 +43,8 @@ export type ProductLarge = {
 };
 
 export const urgentRequests: UrgentRequest[] = [
-  { id: 'u1', author: '체육대생 · 3분 전', timeLeft: '30분 남음', title: 'C타입 충전기 오늘 하루만 빌려주실 분! 급해요ㅠㅠ', amount: '5,000원' },
-  { id: 'u2', author: '미술대생 · 2분 전', timeLeft: '15분 남음', title: '3시 발표인데 맥북 HDMI 젠더 급하게 빌려주실 분!', amount: '10,000원' },
+  { id: 'u1', author: '체육대생 · 4분 전', timeLeft: '1시간 56분 남음', title: 'C타입 충전기 오늘 하루만 빌려주실 분! 급해요ㅠㅠ', amount: '5,000원' },
+  { id: 'u2', author: '미술대생 · 12분 전', timeLeft: '1시간 48분 남음', title: '3시 발표인데 맥북 HDMI 젠더 급하게 빌려주실 분!', amount: '10,000원' },
 ];
 
 export const categories = ['전체', '전공·도서', '디지털·IT', '자취·생활', '가구·가전', '티켓·쿠폰', '급처분'];

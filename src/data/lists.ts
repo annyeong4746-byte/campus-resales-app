@@ -23,8 +23,9 @@ export type RequestItem = {
 
 /** id = 상세 주소(/urgent/:id). 빌려요는 u*, 사요는 s* */
 export const requests: RequestItem[] = [
-  { id: 'u2', type: '빌려요', urgent: true, meta: '미술대생 · 2분 전', title: '3시 발표인데 맥북 HDMI 젠더 빌려주실 분', price: '사례 10,000원', deadline: '15분 남음' },
-  { id: 's1', type: '사요', urgent: true, meta: '체육학과 · 8분 전', title: '오늘 저녁 경기용 축구화 270 사요', price: '희망가 25,000원', deadline: '1시간 남음' },
+  { id: 'u2', type: '빌려요', urgent: true, meta: '미술대생 · 12분 전', title: '3시 발표인데 맥북 HDMI 젠더 빌려주실 분', price: '사례 10,000원', deadline: '1시간 48분 남음' },
+  { id: 'u1', type: '빌려요', urgent: true, meta: '체육대생 · 4분 전', title: 'C타입 노트북 충전기 오늘 하루만 빌려주실 분! 급해요ㅠㅠ', price: '사례 5,000원', deadline: '1시간 56분 남음' },
+  { id: 's1', type: '사요', urgent: true, meta: '체육학과 · 1분 전', title: '오늘 저녁 경기용 축구화 270 사요', price: '희망가 25,000원', deadline: '1시간 59분 남음' },
   { id: 'u4', type: '빌려요', urgent: false, meta: '체육대생 · 30분 전', title: 'C타입 충전기 내일 하루만 빌려주세요', price: '사례 5,000원', deadline: '오늘 23:00까지' },
   { id: 's2', type: '사요', urgent: false, meta: '경영대생 · 1시간 전', title: '공학용 계산기 카시오 FX-570 구해요', price: '희망가 15,000원' },
   { id: 'u5', type: '빌려요', urgent: false, meta: '간호대생 · 2시간 전', title: '실습용 흰 가운 M사이즈 이번 주만 빌려요', price: '사례 8,000원', deadline: '12월 12일까지' },
